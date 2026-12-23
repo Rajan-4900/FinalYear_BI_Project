@@ -1,0 +1,1157 @@
+name,district,kind,class,area_km2,pop_2011
+Greater Mumbai,Mumbai,urban_agglomeration,I,1063.49,18394912
+Greater Mumbai,Mumbai,town,I,603.0,12442373
+Thane,Thane,town,I,128.23,1841488
+Kalyan-Dombivli,Thane,town,I,57.13,1247327
+Delhi,All The Nine Districts,urban_agglomeration,I,1139.48,16349831
+Delhi Municipal,All The Nine Districts,town,I,561.27,11034555
+Kolkata,Kolkata Haora Hugli,urban_agglomeration,I,1056.129,14057991
+Kolkata,Kolkata,town,I,185.0,4496694
+Barasat &,North Twenty Four Parganas,town,I,34.5,278435
+l) Naihati,North Twenty Four Parganas,town,I,11.55,217900
+Bhatpara,North Twenty Four Parganas,town,I,36.54,386019
+Bhatpara,North Twenty Four Parganas,town,I,34.69,383762
+Garulia,North Twenty Four Parganas,town,I,6.47,85336
+North Barrackpur,North Twenty Four Parganas,town,I,12.61,132806
+Barrackpur %,North Twenty Four Parganas,town,I,10.61,152783
+Titagarh,North Twenty Four Parganas,town,I,3.24,116541
+Panihati,North Twenty Four Parganas,town,I,19.38,377347
+Kamarhati,North Twenty Four Parganas,town,I,10.96,330211
+Baranagar,North Twenty Four Parganas,town,I,7.12,245213
+South Dum Dum,North Twenty Four Parganas,town,I,17.96,403316
+North Dum Dum,North Twenty Four Parganas,town,I,26.45,249142
+( ap) Bansberia &,Hugli,town,I,9.07,103920
+Hugli-Chinsurah,Hugli,town,I,17.95,179931
+Hugli-Chinsurah,Hugli,town,I,17.29,177259
+Bhadreswar,Hugli,town,I,8.28,101477
+Chandannagar,Hugli,town,I,22.1,166867
+Baidyabati,Hugli,town,I,12.09,121110
+Serampore,Hugli,town,I,17.6,181842
+Uttarpara Kotrung,Hugli,town,I,12.56,159147
+Bally,Haora,town,I,11.81,293373
+Haora,Haora,town,I,51.74,1077075
+Budge Budge,South Twenty Four Parganas,town,I,9.06,76837
+Rajpur Sonarpur,South Twenty,town,I,49.26,424368
+Chennai,Chennai,urban_agglomeration,I,932.474,8653521
+Chennai,Chennai,town,I,175.0,4646732
+Poonamallee,Thiruvallur,town,I,27.53,60607
+Poonamallee,Thiruvallur,town,I,25.55,57224
+Tiruvottiyur,Thiruvallur,town,I,21.42,249446
+St.Thomas Mount-cum-Pallavaram,Kancheepuram,town,I,12.92,43795
+Pallavaram &,Kancheepuram,town,I,21.95,233984
+Pallavaram &,Kancheepuram,town,I,18.0,215417
+Bruhat Bangalore,Bangalore,urban_agglomeration,I,748.42,8520435
+BBMP,Bangalore,town,I,740.64,8495492
+BBMP,Bangalore,town,I,0.79,3387
+Hyderabad,Hyderabad,urban_agglomeration,I,1225.59,7677018
+Hyderabad,Hyderabad,town,I,976.52,6993262
+Ahmadabad,"Ahmadabad, Gandhinagar",urban_agglomeration,I,1060.95,6357693
+Ahmadabad,Ahmadabad,town,I,518.87,5633927
+Ahmadabad (M Corp.),Ahmadabad,town,I,468.92,5577940
+Sanand,Ahmadabad,town,I,157.71,95890
+Sanand,Ahmadabad,town,I,40.42,41530
+Kalol,Gandhinagar,town,I,34.1,134426
+Kalol,Gandhinagar,town,I,17.23,113153
+Pethapur,Gandhinagar,town,I,25.26,23497
+Pune,Pune,urban_agglomeration,I,502.78,5057709
+Pune,Pune,town,I,249.29,3124458
+Kirkee Cantonment,Pune,town,I,13.23,78684
+Surat,Surat,urban_agglomeration,I,431.01,4591246
+Surat (M Corp. OG),Surat,town,I,355.56,4501610
+Surat (M Corp.),Surat,town,I,335.82,4467797
+Jaipur,Jaipur,town,I,484.64,3046163
+Kanpur,Kanpur Nagar,urban_agglomeration,I,301.16,2920496
+Kanpur,Kanpur Nagar,town,I,267.67,2768057
+Kanpur x!,Kanpur Nagar,town,I,266.74,2765348
+Lucknow,Lucknow,urban_agglomeration,I,393.6,2902920
+Lucknow x!!,Lucknow,town,I,348.8,2817105
+Nagpur,Nagpur,urban_agglomeration,I,229.2,2497870
+Nagpur,Nagpur,town,I,217.56,2405665
+Ghaziabad,Ghaziabad,urban_agglomeration,I,263.29,2375820
+Ghaziabad,Ghaziabad,town,I,220.0,1648643
+Loni,Ghaziabad,town,I,34.48,516082
+Indore,Indore,urban_agglomeration,I,233.6,2170295
+Indore,Indore,town,I,172.39,1994397
+Indore 1,Indore,town,I,130.17,1964086
+Coimbatore,Coimbatore,urban_agglomeration,I,696.247,2136916
+Coimbatore,Coimbatore,town,I,105.6,1050721
+Kochi,Ernakulam,urban_agglomeration,I,843.84,2119724
+Kochi,Ernakulam,town,I,107.13,633553
+Kochi 1,Ernakulam,town,I,94.88,602046
+Paravur,Ernakulam,town,I,9.02,31503
+Patna,Patna,urban_agglomeration,I,142.46,2049156
+Patna,Patna,town,I,107.69,1684297
+Patna,Patna,town,I,107.62,1684222
+Phulwari Sharif,Patna,town,I,6.48,81740
+Dinapur Nizamat,Patna,town,I,16.41,182429
+Khagaul,Patna,town,I,3.66,44364
+Kozhikode,Kozhikode,urban_agglomeration,I,909.79,2028399
+Kozhikode,Kozhikode,town,I,124.57,550440
+Kozhikode7,Kozhikode,town,I,84.29,431560
+Vadakara,Kozhikode,town,I,21.32,75295
+Bhopal,Bhopal,urban_agglomeration,I,336.06,1886100
+Bhopal 8,Bhopal,town,I,285.88,1798218
+Thrissur,Thrissur,urban_agglomeration,I,990.91,1861269
+Thrissur12,Thrissur,town,I,101.42,315957
+Kunnamkulam,Thrissur,town,I,34.18,54071
+Irinjalakuda,Thrissur,town,I,11.24,28741
+Vadodara,Vadodara,urban_agglomeration,I,310.35,1822221
+Vadodara (M Corp. OG),Vadodara,town,I,270.21,1752371
+Vadodara (M Corp.),Vadodara,town,I,166.23,1670806
+Agra,Agra,urban_agglomeration,I,166.21,1760285
+Agra,Agra,town,I,120.57,1585704
+Visakhapatnam,Visakhapatnam,town,I,513.61,1728128
+Malappuram,Malappuram,urban_agglomeration,I,819.39,1699060
+Ponnani,Malappuram,town,I,24.82,90491
+Thiruvananthapuram,Thiruvananthapuram,urban_agglomeration,I,542.57,1679754
+Thiruvananthapuram,Thiruvananthapuram,town,I,153.76,788271
+Thiruvananthapuram 16 16A,Thiruvananthapuram,town,I,141.74,743691
+Kannur,Kannur,urban_agglomeration,I,1003.66,1640986
+Kannur,Kannur,town,I,11.03,56823
+Thalassery 21,Kannur,town,I,23.96,92558
+Ludhiana,Ludhiana,town,I,159.37,1618879
+Nashik,Nashik,urban_agglomeration,I,321.98,1561809
+Nashik,Nashik,town,I,259.13,1486053
+('c) Deolali Cantonment,Nashik,town,I,53.03,54027
+Vijayawada,Krishna & Guntur,urban_agglomeration,I,283.58,1476931
+Vijayawada,Krishna & Guntur,town,I,181.04,1143232
+Vijayawada %,Krishna,town,I,59.69,1034358
+Mangalagiri,Guntur,town,I,40.65,107197
+Mangalagiri,Guntur,town,I,10.19,73613
+Madurai,Madurai,urban_agglomeration,I,151.34,1465625
+Madurai &,Madurai,town,I,51.96,1017865
+Varanasi,Varanasi,urban_agglomeration,I,118.68,1432280
+Varanasi !! ~~~~ !!! X!!!,Varanasi,town,I,82.1,1198491
+Ramnagar,Varanasi,town,I,3.62,49132
+Meerut,Meerut,urban_agglomeration,I,186.61,1420902
+Meerut,Meerut,town,I,141.94,1305429
+Faridabad,Faridabad,town,I,204.0,1414050
+Rajkot,Rajkot,urban_agglomeration,I,185.38,1390640
+Rajkot,Rajkot,town,I,157.45,1323363
+Rajkot,Rajkot,town,I,110.84,1286678
+Jabalpur,Jabalpur,urban_agglomeration,I,237.16,1268848
+Jabalpur,Jabalpur,town,I,152.53,1081677
+Jabalpur,Jabalpur,town,I,129.2,1055525
+Jabalpur Cantt.10,Jabalpur,town,I,28.49,72261
+Srinagar,Srinagar,urban_agglomeration,I,304.27,1264202
+Srinagar,"Srinagar, Badgam",town,I,286.82,1206419
+Srinagar,Srinagar,town,I,278.1,1180570
+Asansol !,Barddhaman,urban_agglomeration,I,369.343,1243414
+Asansol,Barddhaman,town,I,125.23,563917
+Raniganj,Barddhaman,town,I,24.99,129441
+Vasai-Virar City,Thane,town,I,319.39,1222390
+Allahabad,Allahabad,urban_agglomeration,I,115.46,1212395
+Allahabad,Allahabad,town,I,88.17,1168385
+Allahabad,Allahabad,town,I,70.05,1112544
+Aurangabad,Aurangabad,urban_agglomeration,I,148.12,1193167
+Amritsar,Amritsar,town,I,136.0,1159227
+Amritsar !,Amritsar,town,I,136.0,1132383
+Jodhpur,Jodhpur,urban_agglomeration,I,132.97,1138300
+Jodhpur,Jodhpur,town,I,102.08,1056191
+Ranchi,Ranchi,urban_agglomeration,I,197.36,1126720
+Ranchi,Ranchi,town,I,175.12,1073427
+Raipur,Raipur,urban_agglomeration,I,192.55,1123558
+Raipur,Raipur,town,I,155.7,1027264
+Raipur,Raipur,town,I,147.5,1010433
+Kollam,Kollam,urban_agglomeration,I,364.51,1110668
+Kollam,Kollam,town,I,62.36,367107
+Kollam 30,Kollam,town,I,57.28,348657
+Gwalior,Gwalior,urban_agglomeration,I,183.71,1102884
+Gwalior 20,Gwalior,town,I,173.68,1054420
+Tiruchirappalli,Tiruchirappalli,urban_agglomeration,I,211.509,1022518
+Tiruchirappalli %,Tiruchirappalli,town,I,146.9,847387
+Kota,Kota,town,I,527.03,1001694
+Mysore,Mysore,urban_agglomeration,I,131.9,990900
+Mysore,Mysore,town,I,112.81,920550
+Mysore,Mysore,town,I,89.66,893062
+Bareilly,Bareilly,urban_agglomeration,I,132.05,985752
+Bareilly,Bareilly,town,I,108.43,904797
+Bareilly %,Bareilly,town,I,106.43,903668
+Tiruppur,Tiruppur,urban_agglomeration,I,230.87,963173
+Tiruppur,Tiruppur,town,I,27.2,444352
+Guwahati,Kamrup,town,I,219.06,957352
+Solapur,Solapur,town,I,178.57,951558
+Hubli-Dharwad,Dharwad,town,I,213.42,943788
+Salem,Salem,urban_agglomeration,I,126.09,917414
+Salem,Salem,town,I,91.34,829267
+Aligarh,Aligarh,urban_agglomeration,I,44.93,911223
+(a )Aligarh !,Aligarh,town,I,40.43,874408
+Gurgaon,Gurgaon,urban_agglomeration,I,198.39,902112
+Gurgaon,Gurgaon,town,I,184.59,886519
+Gurgaon,Gurgaon,town,I,167.14,876969
+Moradabad ! Xy,Moradabad,town,I,75.0,887871
+Jalandhar,Jalandhar,town,I,101.43,868929
+Jalandhar,Jalandhar,town,I,101.43,862886
+Warangal,Warangal,urban_agglomeration,I,242.42,753438
+Warangal (M Corp. OG),Warangal,town,I,197.82,704570
+Warangal &,Warangal,town,I,68.0,615998
+Bhiwandi,Thane,urban_agglomeration,I,28.21,735681
+Bhiwandi Nizampur,Thane,town,I,26.41,709665
+Dehradun,Dehradun,urban_agglomeration,I,125.22,706124
+Dehradun,Dehradun,town,I,71.62,574840
+Dehradun,Dehradun,town,I,68.18,569578
+Saharanpur,Saharanpur,town,I,46.74,705478
+Gorakhpur,Gorakhpur,urban_agglomeration,I,155.23,694889
+(a ) Gorakhpur x,Gorakhpur,town,I,141.02,673446
+Guntur,Guntur,urban_agglomeration,I,45.79,670073
+Guntur,Guntur,town,I,45.79,647508
+Cuttack,Cuttack,urban_agglomeration,I,195.21,663188
+Cuttack,Cuttack,town,I,149.16,610189
+Jammu,Jammu,urban_agglomeration,I,198.28,657314
+Jammu,Jammu,town,I,159.36,576198
+Jammu,Jammu,town,I,112.0,502197
+Amravati,Amravati,town,I,121.65,647057
+Bikaner,Bikaner,town,I,155.03,644406
+Mangalore,Dakshina Kannada,urban_agglomeration,I,205.254,623841
+Mangalore,Dakshina Kannada,town,I,151.87,499487
+Mangalore,Dakshina Kannada,town,I,134.61,488968
+Belgaum,Belgaum,urban_agglomeration,I,179.1,610350
+Bhavnagar,Bhavnagar,urban_agglomeration,I,54.14,605882
+Bhavnagar,Bhavnagar,town,I,53.3,593368
+Firozabad &,Firozabad,town,I,21.35,604214
+Jamnagar,Jamnagar,urban_agglomeration,I,55.25,600943
+Jamnagar,Jamnagar,town,I,34.1,479920
+Malegaon,Nashik,urban_agglomeration,I,44.2,576642
+Malegaon,Nashik,town,I,25.24,481228
+Malegaon,Nashik,town,I,12.95,471312
+Kolhapur,Kolhapur,urban_agglomeration,I,67.23,561837
+Kolhapur,Kolhapur,town,I,66.82,549236
+Nellore,S.P.S.Nellore,urban_agglomeration,I,100.33,558548
+Nellore,S.P.S.Nellore,town,I,97.52,547621
+Nellore,S.P.S.Nellore,town,I,48.39,499575
+Ajmer,Ajmer,urban_agglomeration,I,231.36,551101
+Ajmer,Ajmer,town,I,219.36,542321
+Nanded-Waghala,Nanded,town,I,58.16,550439
+Jhansi,Jhansi,urban_agglomeration,I,194.93,547638
+Jhansi ~~ ',Jhansi,town,I,169.5,505693
+Gulbarga,Gulbarga,urban_agglomeration,I,64.48,543147
+Gulbarga,Gulbarga,town,I,54.65,533587
+Erode,Erode,urban_agglomeration,I,137.93,521891
+Erode,Erode,town,I,8.44,157101
+Bhavani,Erode,town,I,2.17,39225
+Ujjain 22,Ujjain,town,I,92.68,515215
+Sangli,Sangli,urban_agglomeration,I,120.77,513961
+Sangli-Miraj-Kupwad,Sangli,town,I,118.18,502793
+Tirunelveli,Tirunelveli,urban_agglomeration,I,135.27,497826
+Tirunelveli,Tirunelveli,town,I,108.65,473637
+Muzaffarnagar,Muzaffarnagar,urban_agglomeration,I,30.04,495543
+Muzaffarnagar '©,Muzaffarnagar,town,I,12.04,392768
+Vellore,Vellore,urban_agglomeration,I,153.141,484690
+Vellore,Vellore,town,I,11.65,185803
+Kurnool,Kurnool,urban_agglomeration,I,49.32,484327
+Kurnool,Kurnool,town,I,97.69,457633
+Kurnool %,Kurnool,town,I,49.32,430214
+Rajahmundry,East Godavari,urban_agglomeration,I,77.94,476873
+Rajahmundry (M Corp. OG),East Godavari,town,I,56.03,376333
+Rajahmundry,East Godavari,town,I,44.5,341831
+Dowleswaram,East Godavari,town,I,7.67,44637
+Gaya,Gaya,urban_agglomeration,I,51.49,475987
+Gaya,Gaya,town,I,50.17,474093
+Gaya,Gaya,town,I,47.05,468614
+Udaipur,Udaipur,urban_agglomeration,I,77.57,474531
+Udaipur,Udaipur,town,I,56.92,451100
+Tirupati,Chittoor,urban_agglomeration,I,65.68,461900
+Tirupati,Chittoor,town,I,28.86,295323
+Tirupati %,Chittoor,town,I,24.06,287482
+Jalgaon,Jalgaon,town,I,68.24,460228
+Mathura,Mathura,urban_agglomeration,I,65.35,456706
+Mathura,Mathura,town,I,28.05,349909
+Bilaspur,Bilaspur,urban_agglomeration,I,68.74,453946
+Bilaspur,Bilaspur,town,I,48.53,365579
+Bilaspur,Bilaspur,town,I,32.46,331030
+Patiala !,Patiala,town,I,70.0,406192
+Panipat,Panipat,urban_agglomeration,I,43.97,444524
+Panipat,Panipat,town,I,21.86,295970
+Panipat,Panipat,town,I,21.7,294292
+Kakinada,East Godavari,urban_agglomeration,I,78.45,443028
+Kakinada,East Godavari,town,I,57.36,384182
+Kakinada,East Godavari,town,I,30.51,312538
+Davanagere,Davanagere,town,I,77.12,434971
+Kayamkulam,Alappuzha,urban_agglomeration,I,216.0,427967
+Kayamkulam,Alappuzha,town,I,21.79,68634
+Akola,Akola,town,I,23.44,425817
+Imphal,Imphal West,urban_agglomeration,I,74.79,418739
+Imphal (MCI) OG,Imphal West,town,I,38.19,277196
+Imphal,Imphal West,town,I,34.48,268243
+(1) Lamphelpat Portion,Imphal West,town,I,27.65,186538
+Bhagalpur,Bhagalpur,urban_agglomeration,I,30.84,412209
+Bhagalpur,Bhagalpur,town,I,30.17,400146
+Thoothukkudi,Thoothukkudi,urban_agglomeration,I,102.72,411628
+Thoothukkudi,Thoothukkudi,town,I,13.47,237830
+Bellary,Bellary,town,I,79.45,410445
+Agartala,West Tripura,town,I,58.84,400004
+Muzaffarpur,Muzaffarpur,urban_agglomeration,I,33.44,396590
+Muzaffarpur,Muzaffarpur,town,I,26.43,354462
+Yamunanagar,Yamunanagar,urban_agglomeration,I,46.58,383353
+Jagadhri,Yamunanagar,town,I,24.8,124894
+Latur,Latur,town,I,21.0,382940
+Ahmadnagar,Ahmadnagar,urban_agglomeration,I,93.06,379845
+Ahmadnagar,Ahmadnagar,town,I,81.17,350859
+Dhule,Dhule,town,I,46.46,375559
+Rohtak,Rohtak,town,I,72.18,374292
+Sagar,Sagar,urban_agglomeration,I,62.58,370208
+Sagar,Sagar,town,I,34.26,274556
+Sagar,Sagar,town,I,33.75,273296
+Sagar Cantt 23,Sagar,town,I,16.35,40513
+Bhilwara,Bhilwara,town,I,118.49,359483
+Kottayam,Kottayam,urban_agglomeration,I,186.65,357302
+Kottayam,Kottayam,town,I,15.99,55374
+Brahmapur,Ganjam,town,I,79.8,356598
+Shillong,East Khasi Hills,urban_agglomeration,I,60.82,354759
+Shillong,East Khasi Hills,town,I,10.36,143229
+Rampur,Rampur,urban_agglomeration,I,27.37,349258
+(a ) Rampur,Rampur,town,I,20.2,325313
+Shahjahanpur,Shahjahanpur,urban_agglomeration,I,21.12,347852
+(a ) Shahjahanpur',Shahjahanpur,town,I,11.37,329736
+Barddhaman,Barddhaman,urban_agglomeration,I,38.929,346639
+Barddhaman,Barddhaman,town,I,26.3,314265
+Kadapa,Y.S.R,urban_agglomeration,I,182.75,344893
+Kadapa,Y.S.R,town,I,182.75,343054
+Alwar,Alwar,urban_agglomeration,I,61.4,341422
+Alwar,Alwar,town,I,53.44,322568
+Alwar,Alwar,town,I,48.4,315379
+Anantapur,Anantapur,urban_agglomeration,I,67.34,340613
+Anantapur,Anantapur,town,I,16.35,267161
+Anantapur,Anantapur,town,I,16.35,261004
+Bijapur,Bijapur,town,I,98.73,327427
+Ichalkaranji,Kolhapur,urban_agglomeration,I,38.31,325499
+Ichalkaranji,Kolhapur,town,I,29.89,287353
+Shimoga,Shimoga,town,I,76.71,322650
+Chandrapur,Chandrapur,town,I,56.35,320379
+Junagadh,Junagadh,town,I,57.16,319462
+English Bazar,Maldah,urban_agglomeration,I,28.41,313681
+English Bazar,Maldah,town,I,13.25,205521
+Old Maldah &,Maldah,town,I,9.68,84012
+Purnia,Purnia,urban_agglomeration,I,108.03,312669
+Purnia,Purnia,town,I,92.29,282248
+Nizamabad,Nizamabad,town,I,30.5,311152
+Hardwar,Hardwar,urban_agglomeration,I,60.68,310796
+Hardwar,Hardwar,town,I,23.56,231338
+Hardwar,Hardwar,town,I,12.17,228832
+Darbhanga,Darbhanga,urban_agglomeration,I,21.51,308011
+Darbhanga,Darbhanga,town,I,19.18,296039
+Parbhani,Parbhani,town,I,57.6,307170
+Hisar,Hisar,urban_agglomeration,I,49.43,307024
+Hisar,Hisar,town,I,45.43,301383
+Baharampur,Murshidabad,urban_agglomeration,I,62.532,304487
+Baharampur,Murshidabad,town,I,31.42,195223
+Tumkur,Tumkur £,town,I,64.27,302143
+Karnal,Karnal,urban_agglomeration,I,29.46,302140
+Karnal,Karnal,town,I,28.5,286827
+Karimnagar,Karimnagar,urban_agglomeration,I,54.65,297447
+Karimnagar,Karimnagar,town,I,49.75,289821
+Karimnagar,Karimnagar,town,I,23.82,261185
+Biharsharif,Nalanda,town,I,23.5,297268
+Palakkad,Palakkad,urban_agglomeration,I,123.32,293533
+Palakkad,Palakkad,town,I,26.6,130955
+Sonipar,Sonipat,urban_agglomeration,I,43.81,293025
+Sonipat,Sonipat,town,I,42.61,289333
+Sonipat,Sonipat,town,I,39.63,278149
+Dindigul,Dindigul,urban_agglomeration,I,66.93,292512
+Dindigul,Dindigul,town,I,14.01,207327
+Farrukhabad-cum-Fatehgarh,Farrukhabad,town,I,23.4,291374
+Farrukhabad-cum-,Farrukhabad,town,I,19.11,276581
+Thanjavur,Thanjavur,urban_agglomeration,I,96.6,291067
+Thanjavur,Thanjavur,town,I,36.31,222943
+Santipur,Nadia,urban_agglomeration,I,59.196,290345
+Santipur,Nadia,town,I,25.88,151777
+Dewas 28,Dewas,town,I,100.22,289550
+Anand,Anand,urban_agglomeration,I,75.7,288095
+Anand,Anand,town,I,48.29,209410
+Anand,Anand,town,I,39.62,198282
+Bathinda,Bathinda,town,I,68.5,285788
+Jalna,Jalna,town,I,81.64,285577
+Satna,Satna,urban_agglomeration,I,79.01,282977
+Satna,Satna,town,I,79.01,280222
+Navsari,Navsari,urban_agglomeration,I,32.88,282791
+Navsari,Navsari,town,I,23.69,171109
+Navsari,Navsari,town,I,18.04,160941
+Maunath Bhanjan,Mau,town,I,39.0,278745
+Ratlam,Ratlam,urban_agglomeration,I,41.37,273998
+Ratlam,Ratlam,town,I,39.19,264914
+Sambalpur,Sambalpur,urban_agglomeration,I,89.5,266271
+Sambalpur,Sambalpur,town,I,49.75,189366
+Sambalpur,Sambalpur,town,I,46.48,184000
+Ranipet,Vellore,urban_agglomeration,I,85.32,264330
+Arcot,Vellore,town,I,7.49,55955
+Ranipettai,Vellore,town,I,8.52,50764
+Walajapet,Vellore,town,I,12.41,47498
+Walajapet,Vellore,town,I,2.64,32397
+Hapur,Ghaziabad,town,I,14.2,262983
+Arrah,Bhojpur,town,I,30.97,261430
+Etawah,Etawah,town,I,28.94,256838
+Faizabad,Faizabad,urban_agglomeration,I,51.94,256624
+Faizabad %,Faizabad,town,I,16.02,165228
+Wadhwan,Surendranagar,urban_agglomeration,I,58.6,253606
+Wadhwan,Surendranagar,town,I,20.01,75755
+Surendranagar,Surendranagar,town,I,38.59,177851
+Bharatpur,Bharatpur,urban_agglomeration,I,60.07,252838
+Bharatpur,Bharatpur,town,I,57.77,252342
+Morvi,Rajkot,urban_agglomeration,I,66.5,251859
+Morvi,Rajkot,town,I,42.99,210451
+Morvi,Rajkot,town,I,24.84,194947
+Eluru,West Godavari,urban_agglomeration,I,23.85,250834
+Eluru (M Corp. OG),West Godavari,town,I,14.55,218020
+Eluru ^,West Godavari,town,I,14.55,203780
+Mirzapur-cum-Vindhyachal,Mirzapur,urban_agglomeration,I,42.09,246920
+(a ) Mirzapur-cum-Vindhyachal,Mirzapur,town,I,38.85,234871
+Sikar,Sikar,urban_agglomeration,I,47.18,244497
+Sikar,Sikar,town,I,39.66,237532
+Alappuzha,Alappuzha,urban_agglomeration,I,65.57,240991
+Alappuzha,Alappuzha,town,I,46.71,174176
+Katihar,Katihar,urban_agglomeration,I,51.7,240838
+Katihar,Katihar,town,I,49.7,226261
+Vizianagaram,Vizianagaram,urban_agglomeration,I,39.45,239909
+Vizianagaram (M OG),Vizianagaram,town,I,29.71,228720
+Vizianagaram !,Vizianagaram,town,I,28.31,228025
+Roorkee,Hardwar,urban_agglomeration,I,33.86,238422
+Roorkee,Hardwar,town,I,8.11,118200
+Rewa,Rewa,town,I,102.0,235654
+Bulandshahar,Bulandshahr,urban_agglomeration,I,39.41,234945
+Bulandshahar,Bulandshahr,town,I,37.0,230024
+Bulandshahar,Bulandshahr,town,I,32.5,222519
+Sivakasi,Virudhunagar,urban_agglomeration,I,124.05,234704
+Sivakasi,Virudhunagar,town,I,6.89,71040
+Ranaghat,Nadia,urban_agglomeration,I,48.46,234499
+Ranaghat,Nadia,town,I,7.72,75365
+Birnagar,Nadia,town,I,5.52,30799
+Karur,Karur,urban_agglomeration,I,53.34,234191
+Karur,Karur,town,I,5.96,70980
+Raichur,Raichur,town,I,43.85,234073
+Udhagamandalam,The Nilgiris,urban_agglomeration,I,134.11,233426
+Coonoor,The Nilgiris,town,I,15.05,45494
+Udhagamandalam,The Nilgiris,town,I,30.67,88430
+Haldwani-cum-,Nainital,town,I,49.57,232095
+Haldwani-cum-,Nainital,town,I,44.11,201461
+Haldwani-cum-,Nainital,town,I,10.61,156078
+Pali,Pali,town,I,159.0,230075
+Hosur,Krishnagiri,urban_agglomeration,I,59.91,229528
+Hosur,Krishnagiri,town,I,11.71,116821
+Silchar,Cachar,urban_agglomeration,I,30.39,229136
+Silchar,Cachar,town,I,17.12,178865
+Silchar,Cachar,town,I,15.76,172830
+Nadiad,Kheda,urban_agglomeration,I,29.54,225071
+Nadiad,Kheda,town,I,28.48,218095
+Nagercoil,Kanniyakumari,town,I,24.27,224849
+Bharuch,Bharuch,urban_agglomeration,I,27.77,223647
+Bharuch,Bharuch,town,I,17.38,169007
+Murwara (Katni) 30,Katni,town,I,68.57,221883
+Kancheepuram,Kancheepuram,urban_agglomeration,I,27.37,221715
+Kancheepuram,Kancheepuram,town,I,11.72,164384
+Sambhal,Moradabad,town,I,15.65,220813
+Proddatur,Y.S.R,urban_agglomeration,I,39.54,217786
+Proddatur,Y.S.R,town,I,18.78,163970
+Proddatur,Y.S.R,town,I,7.12,162717
+Porbandar,Porbandar,urban_agglomeration,I,57.42,217203
+Porbandar,Porbandar,town,I,32.72,152760
+Porbandar,Porbandar,town,I,31.08,151770
+Bidar,Bidar,urban_agglomeration,I,58.09,216020
+Bidar,Bidar,town,I,52.89,214373
+Chapra,Saran,urban_agglomeration,I,19.05,213714
+Chapra,Saran,town,I,16.96,202352
+Munger,Munger,town,I,17.5,213303
+Nandyal,Kurnool,urban_agglomeration,I,28.88,211424
+Nandyal,Kurnool,town,I,15.46,200516
+Burhanpur,Burhanpur,town,I,12.67,210886
+Mahbubnagar,Mahbubnagar,urban_agglomeration,I,80.16,210258
+Mahbubnagar (M OG),Mahbubnagar,town,I,51.44,190400
+Mahbubnagar &,Mahbubnagar,town,I,13.7,157733
+Ongole,Prakasam,urban_agglomeration,I,27.2,208344
+Ongole,Prakasam,town,I,27.2,204746
+Hospet,Bellary,town,I,49.7,206167
+Bhusawal,Jalgaon,urban_agglomeration,I,24.8,203774
+Bhusawal,Jalgaon,town,I,13.38,187421
+Deoghar %%,Deoghar,town,I,119.7,203123
+Khandwa,Khandwa (East Nimar),town,I,35.77,200738
+Puri,Puri,town,I,16.84,200564
+Amroha,Jyotiba Phule Nagar,town,I,8.95,198471
+Bhind,Bhind,town,I,17.18,197585
+Hardoi,Hardoi,urban_agglomeration,I,50.42,197029
+Hardoi,Hardoi,town,I,6.42,126851
+Bhiwani,Bhiwani,town,I,27.64,196057
+Ambala,Ambala,town,I,34.14,195153
+Fatehpur,Fatehpur,town,I,56.98,193193
+Rae Bareli,Rae Bareli,town,I,50.12,191316
+Mahesana,Mahesana,urban_agglomeration,I,31.76,190753
+Mahesana,Mahesana,town,I,30.12,184991
+Orai,Jalaun,urban_agglomeration,I,25.7,190575
+Orai,Jalaun,town,I,23.2,187137
+Chhindwara,Chhindwara,urban_agglomeration,I,47.2,190041
+Chhindwara,Chhindwara,town,I,41.76,175052
+Chhindwara,Chhindwara,town,I,11.01,138291
+Bhuj,Kachchh,urban_agglomeration,I,79.39,188236
+Bhuj,Kachchh,town,I,39.79,148834
+Bhuj,Kachchh,town,I,37.79,143286
+Sitapur,Sitapur,urban_agglomeration,I,37.0,188115
+Sitapur ?%,Sitapur,town,I,35.0,177234
+Bahraich,Bahraich,town,I,13.3,186223
+Veraval,Junagadh,urban_agglomeration,I,45.07,185797
+Veraval,Junagadh,town,I,39.95,171121
+Veraval,Junagadh,town,I,38.4,154636
+Adoni,Kurnool,urban_agglomeration,I,106.4,184625
+Adoni,Kurnool,town,I,29.71,166344
+Sirsa,Sirsa,town,I,24.43,182534
+Krishnanagar,Nadia,urban_agglomeration,I,27.27,182010
+Krishnanagar,Nadia,town,I,15.96,153062
+Karaikkudi,Sivaganga,urban_agglomeration,I,68.01,181851
+Karaikkudi,Sivaganga,town,I,13.75,106714
+Guna 33,Guna,town,I,45.75,180935
+Jaunpur,Jaunpur,town,I,25.3,180362
+Madanapalle,Chittoor,urban_agglomeration,I,23.44,180180
+Madanapalle,Chittoor,town,I,12.5,136414
+Panvel,Raigarh,town,I,12.17,180020
+Baleshwar,Baleshwar,urban_agglomeration,I,68.7,177751
+Baleshwar,Baleshwar,town,I,38.23,144373
+Baleshwar,Baleshwar,town,I,19.43,118162
+Unnao,Unnao,town,I,21.5,177658
+Chittoor,Chittoor,urban_agglomeration,I,46.02,175647
+Chittoor,Chittoor,town,I,35.75,160722
+Chittoor,Chittoor,town,I,33.57,153756
+Nabadwip,Nadia,urban_agglomeration,I,23.215,175479
+Nabadwip,Nadia,town,I,11.66,125543
+Cuddalore,Cuddalore,town,I,27.69,173636
+Hassan,Hassan,urban_agglomeration,I,33.628,173008
+Hassan,Hassan,town,I,31.218,155006
+Hassan,Hassan,town,I,25.11,133436
+Gadag-Betigeri,Gadag,town,I,54.57,172612
+Jutogh,Shimla,town,I,1.41,2062
+Bahadurgarh,Jhajjar,town,I,29.5,170767
+Valsad,Valsad,urban_agglomeration,I,35.9,170060
+Valsad,Valsad,town,I,23.79,139764
+Valsad,Valsad,town,I,13.98,114636
+Machilipatnam,Krishna,town,I,26.67,169892
+Medinipur,Paschim Medinipur,town,I,18.36,169264
+Jalpaiguri,Jalpaiguri,urban_agglomeration,I,70.996,169002
+Jalpaiguri,Jalpaiguri,town,I,12.97,107341
+Hoshiarpur,Hoshiarpur,town,I,35.0,168653
+Jind,Jind,town,I,42.0,167592
+Kumbakonam,Thanjavur,urban_agglomeration,I,17.6,167155
+Kumbakonam,Thanjavur,town,I,12.58,140156
+Udupi,Udupi,urban_agglomeration,I,94.02,165401
+Udupi,Udupi,town,I,75.92,144960
+Udupi,Udupi,town,I,63.66,125306
+Tonk,Tonk,town,I,60.5,165294
+Lakhimpur,Kheri,urban_agglomeration,I,12.12,165085
+Lakhimpur,Kheri,town,I,10.0,151993
+Tenali,Guntur,town,I,15.11,164937
+Moga,Moga,town,I,16.1,150411
+Rajnandgaon,Rajnandgaon,town,I,76.05,163114
+Chirala,Prakasam,urban_agglomeration,I,48.1,162471
+Chirala,Prakasam,town,I,13.26,92942
+Chirala,Prakasam,town,I,13.26,87200
+Vetapalem,Prakasam,town,I,11.14,38671
+Godhra,Panch Mahals,urban_agglomeration,I,35.14,162436
+Godhra,Panch Mahals,town,I,20.16,143644
+Robertson Pet,Kolar,urban_agglomeration,I,59.75,162230
+Robertson Pet,Kolar,town,I,52.4,143233
+Hathras,Mahamaya Nagar,urban_agglomeration,I,12.1,160909
+Hathras,Mahamaya Nagar,town,I,6.76,143020
+Hathras,Mahamaya Nagar,town,I,4.76,135594
+Pathankot,Gurdaspur,town,I,22.1,156306
+Pathankot,Gurdaspur,town,I,22.1,148937
+Banda,Banda,urban_agglomeration,I,27.48,160473
+Banda,Banda,town,I,16.0,154428
+Budaun,Budaun,town,I,6.1,159285
+Batala !,Gurdaspur,town,I,36.6,156619
+Pilibhit U.A,Pilibhit,town,I,14.31,156263
+Pilibhit,Pilibhit,town,I,9.97,127988
+Vidisha 35,Vidisha,town,I,5.83,155951
+Bettiah,Pashchim Champaran,urban_agglomeration,I,12.84,155518
+Bettiah,Pashchim Champaran,town,I,8.01,132209
+Thanesar,Kurukshetra,town,I,32.28,155152
+Kishangarh,Ajmer,town,I,45.49,154886
+Nalgonda,Nalgonda,urban_agglomeration,I,123.54,154326
+Nalgonda,Nalgonda,town,I,11.85,135744
+Dibrugarh,Dibrugarh,urban_agglomeration,I,25.83,154296
+Dibrugarh,Dibrugarh,town,I,20.77,145488
+Dibrugarh,Dibrugarh,town,I,15.5,139565
+Jorhat,Jorhat,urban_agglomeration,I,59.64,153889
+Jorhat,Jorhat,town,I,53.5,126736
+Jorhat,Jorhat,town,I,9.2,71782
+Hazaribag,Hazaribag,urban_agglomeration,I,27.22,153595
+Hazaribag,Hazaribag,town,I,26.35,142489
+Hindupur,Anantapur,town,I,38.16,151677
+Beawar,Ajmer,urban_agglomeration,I,25.17,151152
+Beawar,Ajmer,town,I,17.69,145504
+Bhadravati,Shimoga,town,I,66.82,151102
+Raigarh,Raigarh,urban_agglomeration,I,33.73,150019
+Raigarh,Raigarh,town,I,21.26,137126
+Satara,Satara,urban_agglomeration,I,21.15,149335
+Satara,Satara,town,I,8.15,120195
+Nagaon,Nagaon,urban_agglomeration,I,18.21,148496
+Nagaon,Nagaon,town,I,11.91,121628
+Nagaon,Nagaon,town,I,9.22,117722
+Hajipur,Vaishali,town,I,19.64,147688
+Damoh,Damoh,urban_agglomeration,I,35.25,147661
+Damoh,Damoh,town,I,33.23,139561
+Damoh,Damoh,town,I,15.51,125101
+Barabanki,Bara Banki,urban_agglomeration,I,17.97,147550
+Nawabganj,Bara Banki,town,I,4.34,81486
+Nawabganj,Bara Banki,town,I,3.63,81163
+Banki,Bara Banki,town,I,4.33,21317
+Chhatarpur,Chhatarpur,urban_agglomeration,I,18.32,147505
+Chhatarpur,Chhatarpur,town,I,15.56,142128
+Chhatarpur 37,Chhatarpur,town,I,14.25,133464
+Sasaram,Rohtas,town,I,10.9,147408
+Srikakulam,Srikakulam,urban_agglomeration,I,29.63,147015
+Srikakulam,Srikakulam,town,I,19.36,137944
+Srikakulam&,Srikakulam,town,I,14.12,125939
+Bid,Bid,town,I,8.29,146709
+Chitradurga,Chitradurga,urban_agglomeration,I,25.98,145853
+Chitradurga,Chitradurga,town,I,23.94,140206
+Tiruvannamalai,Tiruvannamalai,town,I,13.64,145278
+Kaithal,Kaithal,town,I,43.74,144915
+Giridih,Giridih,urban_agglomeration,I,16.37,143630
+Giridih,Giridih,town,I,9.75,114533
+Rewari,Rewari,town,I,22.5,143021
+Basirhat UA,N.T. F.Parganas,town,I,29.86,143007
+Basirhat,N.T. F.Parganas,town,I,22.05,125254
+Khurja,Bulandshahr,urban_agglomeration,I,29.36,142590
+Khurja,Bulandshahr,town,I,19.7,121207
+Khurja,Bulandshahr,town,I,16.7,111062
+Mandsaur,Mandsaur,town,I,36.36,141667
+Palanpur,Banas Kantha,urban_agglomeration,I,39.5,141592
+Palanpur,Banas Kantha,town,I,23.48,122344
+Anklesvar,Bharuch,urban_agglomeration,I,31.35,139578
+Anklesvar,Bharuch,town,I,9.59,89457
+Anklesvar,Bharuch,town,I,8.87,73928
+Adilabad,Adilabad,urban_agglomeration,I,20.7,139383
+Adilabad,Adilabad,town,I,16.48,117167
+Gonda,Gonda,urban_agglomeration,I,33.43,138632
+Gonda '¥ Y,Gonda,town,I,24.62,114046
+Kolar,Kolar,town,I,18.3,138462
+Yavatmal,Yavatmal,urban_agglomeration,I,13.47,138303
+Yavatmal,Yavatmal,town,I,10.17,116551
+Bankura,Bankura,town,I,19.06,137386
+Mandya,Mandya,town,I,16.89,137358
+Mainpuri,Mainpuri,urban_agglomeration,I,13.5,136557
+Mainpuri,Mainpuri,town,I,7.0,120400
+Kamptee,Nagpur,urban_agglomeration,I,37.06,135936
+Kamptee Cantonment,Nagpur,town,I,15.1,12457
+Malerkotla,Sangrur,town,I,31.16,135424
+Pollachi,Coimbatore,urban_agglomeration,I,29.27,135333
+Pollachi,Coimbatore,town,I,13.87,90180
+Siwan,Siwan,town,I,13.05,135066
+Chakdaha,Nadia,urban_agglomeration,I,23.939,133856
+Chakdaha,Nadia,town,I,15.65,95203
+Patan,Patan,urban_agglomeration,I,17.82,133737
+Patan,Patan,town,I,13.32,125497
+Khargone,Khargone (West Nimar),urban_agglomeration,I,32.67,133368
+Khargone,Khargone (West Nimar),town,I,26.73,116150
+Khargone,Khargone (West Nimar),town,I,10.0,106454
+Lalitpur,Lalitpur,town,I,17.35,133305
+Dhaulpur,Dhaulpur,urban_agglomeration,I,32.32,133075
+Dhaulpur,Dhaulpur,town,I,32.03,125989
+Palwal,Palwal,urban_agglomeration,I,8.42,131926
+Palwal,Palwal,town,I,8.3,128730
+Etah,Etah,urban_agglomeration,I,17.23,130931
+Etah,Etah,town,I,13.49,118517
+Dohad,Dohad,urban_agglomeration,I,26.01,130503
+Dohad,Dohad,town,I,23.27,118846
+Dohad,Dohad,town,I,6.54,94578
+Rajapalayam,Virudhunagar,town,I,11.36,130442
+Darjiling,Darjiling,urban_agglomeration,I,20.92,130399
+Darjiling,Darjiling,town,I,7.43,118805
+Botad,Bhavnagar,town,I,10.36,130327
+Gangapur City,Sawai Madhopur,urban_agglomeration,I,53.6,130061
+Gangapur City,Sawai Madhopur,town,I,52.31,119090
+Deoria,Deoria,town,I,16.19,129479
+Bhadrak,Bhadrak,urban_agglomeration,I,49.96,129228
+Bhadrak,Bhadrak,town,I,45.36,121338
+Bhadrak,Bhadrak,town,I,31.08,107463
+Neemuch,Neemuch,urban_agglomeration,I,22.04,128561
+Neemuch 41,Neemuch,town,I,22.0,128095
+Khanna,Ludhiana,town,I,24.75,128137
+Changanassery,Kottayam,urban_agglomeration,I,43.98,127987
+Changanassery,Kottayam,town,I,13.5,47685
+Puruliya,Puruliya,urban_agglomeration,I,20.172,126815
+Puruliya,Puruliya,town,I,14.0,121067
+Motihari,Purba Champaran,town,I,16.38,126158
+Jagdalpur &,Bastar,town,I,50.49,125463
+Gudiyatham UA,Vellore,town,I,17.343,124249
+Gudiyatham,Vellore,town,I,4.71,91558
+Jangipur,Murshidabad,urban_agglomeration,I,17.486,122731
+Jangipur,Murshidabad,town,I,8.2,88165
+Dharmavaram,Anantapur,town,I,40.45,121874
+Kashipur,Udham Singh Nagar,town,I,5.5,121623
+Sawai Madhopur,Sawai Madhopur,town,I,59.0,121106
+Ghazipur,Ghazipur,urban_agglomeration,I,20.3,121020
+Ghazipur,Ghazipur,town,I,18.3,110587
+Medininagar,Palamu,urban_agglomeration,I,23.96,120325
+Medininagar,Palamu,town,I,8.83,78396
+Churu UA,Churu,town,I,41.65,120157
+Churu,Churu,town,I,41.0,119856
+Nawada,Nawada,urban_agglomeration,I,8.82,118768
+Nawada,Nawada,town,I,5.68,98029
+Barshi,Solapur,town,I,36.26,118722
+Jhunjhunun,Jhunjhunun,town,I,50.0,118473
+Chikmagalur,Chikmagalur,town,I,32.74,118401
+Jetpur Navagadh,Rajkot,town,I,36.0,118302
+Gudivada,Krishna,town,I,12.67,118167
+Baran,Baran,town,I,72.36,117992
+Hoshangabad,Hoshangabad,town,I,24.27,117988
+Amreli UA,Amreli,town,I,64.99,117967
+Amreli,Amreli,town,I,13.43,105573
+Phagwara !,Kapurthala,town,I,16.0,97864
+Pudukkottai,Pudukkottai,town,I,12.95,117630
+Narasaraopet,Guntur,urban_agglomeration,I,7.65,117489
+Narasaraopet,Guntur,town,I,7.65,116250
+Vaniyambadi UA,Vellore,town,I,16.63,117019
+Vaniyambadi,Vellore,town,I,9.53,95061
+Baripada,Mayurbhanj,urban_agglomeration,I,39.7,116849
+Baripada,Mayurbhanj,town,I,33.37,109743
+Muktsar,Muktsar,town,I,32.8,116747
+Barnala,Barnala,town,I,26.0,116449
+Chittaurgarh,Chittaurgarh,town,I,41.76,116406
+Azamgarh,Azamgarh,urban_agglomeration,I,14.06,116172
+Azamgarh,Azamgarh,town,I,12.7,110983
+Sultanpur,Sultanpur,urban_agglomeration,I,14.95,115944
+Sultanpur,Sultanpur,town,I,12.0,107640
+Bijnor,Bijnor,urban_agglomeration,I,6.15,115256
+Bijnor,Bijnor,town,I,3.6,93297
+Basti,Basti,town,I,19.47,114657
+Gangawati,Koppal,urban_agglomeration,I,9.21,114642
+Gangawati,Koppal,town,I,3.77,105529
+Ambur,Vellore,town,I,17.97,114608
+Itarsi UA 42,Hoshangabad,town,I,24.45,114495
+Itarsi,Hoshangabad,town,I,14.15,99330
+Itarsi,Hoshangabad,town,I,14.07,99329
+Chandausi,Moradabad,town,I,8.8,114383
+Siddipet,Medak,urban_agglomeration,I,47.78,114091
+Siddipet,Medak,town,I,4.45,66737
+Siddipet,Medak,town,I,3.17,65158
+Achalpur,Amravati,town,I,16.54,112311
+Gondal,Rajkot,town,I,74.48,112197
+Bagalkot,Bagalkot,town,I,49.06,111933
+Osmanabad,Osmanabad,town,I,94.07,111825
+Ballia,Ballia,urban_agglomeration,I,17.0,111487
+Ballia,Ballia,town,I,16.0,104424
+Akbarpur,Ambedkar Nagar,town,I,72.47,111447
+Deesa,Banas Kantha,town,I,20.81,111160
+Nandurbar,Nandurbar,town,I,31.41,111037
+Buxar,Buxar,urban_agglomeration,I,6.17,110881
+Buxar,Buxar,town,I,5.16,102861
+Nagaur,Nagaur,urban_agglomeration,I,48.38,110797
+Nagaur,Nagaur,town,I,41.02,105218
+Nagaur,Nagaur,town,I,37.81,102872
+Firozpur !,Firozpur,town,I,11.33,110313
+Mubarakpur,Azamgarh,urban_agglomeration,I,13.27,109622
+Mubarakpur,Azamgarh,town,I,9.0,70463
+Sehore UA,Sehore,town,I,15.11,109118
+Sehore 43,Sehore,town,I,15.1,108909
+Tadpatri,Anantapur,town,I,7.45,108171
+Shikohabad,Firozabad,town,I,8.48,107404
+Shamli,Muzaffarnagar,town,I,26.23,107266
+Koch Bihar,Koch Bihar,urban_agglomeration,I,17.09,106843
+Koch Bihar,Koch Bihar,town,I,8.19,77935
+Wardha,Wardha,town,I,11.84,106444
+Ranibennur,Haveri,town,I,42.32,106406
+Sitamarhi UA,Sitamarhi,town,I,10.05,106093
+Sitamarhi,Sitamarhi,town,I,4.35,67818
+Kishanganj,Kishanganj,town,I,30.12,105782
+Hindaun,Karauli,town,I,48.0,105452
+Jamalpur,Munger,town,I,10.65,105434
+Bundi UA,Bundi,town,I,29.55,104919
+Bundi,Bundi,town,I,27.97,103286
+Jagtial UA,Karimnagar,town,I,17.8,103930
+Jagtial,Karimnagar,town,I,17.8,96460
+Baraut,Baghpat,town,I,10.36,103764
+Udgir,Latur,town,I,5.8,103550
+Betul 44,Betul,town,I,17.1,103330
+Jehanabad,Jehanabad,town,I,20.23,103202
+Nagapattinam,Nagapattinam,town,I,14.9,102905
+Tezpur UA,Sonitpur,town,I,26.61,102505
+Tezpur,Sonitpur,town,I,16.82,75540
+Tezpur,Sonitpur,town,I,7.1,58559
+Seoni,Seoni,town,I,15.95,102343
+Aurangabad,Aurangabad,town,I,21.33,102244
+Hinganghat,Wardha,town,I,12.77,101805
+Dhamtari,Dhamtari,urban_agglomeration,I,34.94,101677
+Dhamtari,Dhamtari,town,I,23.4,89860
+Sujangarh,Churu,town,I,20.0,101523
+Kasganj,Kanshiram Nagar,town,I,7.54,101277
+Banswara,Banswara,urban_agglomeration,I,17.39,101017
+Banswara,Banswara,town,I,16.01,99969
+Datia,Datia,town,I,6.64,100284
+URBAN AGGLOMERATIONS,,town,II,9693.166,32179677
+Khambhat,Anand,urban_agglomeration,II,80.77,99164
+Khambhat,Anand,town,II,69.24,83715
+Kohima,Kohima,town,II,15.0,99039
+Pandharpur,Solapur,town,II,17.28,98923
+Kapurthala,Kapurthala,town,II,23.67,98916
+Mahuva,Bhavnagar,urban_agglomeration,II,7.07,98519
+Mahuva,Bhavnagar,town,II,6.27,82772
+Rayachoti,Y.S.R.,urban_agglomeration,II,42.83,98299
+Rayachoti,Y.S.R.,town,II,39.78,91234
+Chalisgaon,Jalgaon,town,II,18.59,97551
+Khatauli,Muzzafarnagar,urban_agglomeration,II,6.28,97427
+Khatauli,Muzzafarnagar,town,II,3.76,72949
+Deoband,Saharanpur,town,II,7.9,97037
+Najibabad,Bijnor,urban_agglomeration,II,5.84,96382
+Najibabad,Bijnor,town,II,5.06,88535
+Villupuram,Villupuram,town,II,8.36,96253
+Barmer,Barmer,town,II,17.65,96225
+Amalner,Jalgaon,town,II,15.62,95994
+Sardarshahar,Churu,town,II,36.0,95911
+Paramakudi,Ramanathapuram,town,II,13.0,95579
+Tanda,Ambedkar Nagar,town,II,10.46,95516
+Tiruchengodu,Namakkal,town,II,25.2,95335
+Nagina,Bijnor,town,II,10.3,95246
+Mahoba,Mahoba,town,II,12.15,95216
+Muradnagar,Ghaziabad,town,II,12.0,95208
+Ramanagaram,Bangalore Rural,town,II,12.39,95167
+Yemmiganur,Kurnool,town,II,14.5,95149
+Khamgaon,Buldana,town,II,13.36,94191
+Dhar,Dhar,town,II,36.0,93917
+Balaghat,Balaghat,urban_agglomeration,II,18.81,93231
+Balaghat,Balaghat,town,II,18.19,84261
+Dod Ballapur,Bangalore Rural,urban_agglomeration,II,13.48,93105
+Dod Ballapur,Bangalore Rural,town,II,13.37,84642
+Akot,Akola,town,II,14.34,92637
+Fatehpur,Sikar,town,II,9.06,92595
+Kotkapura,Faridkot,town,II,17.25,91979
+Bhandara,Bhandara,town,II,16.84,91845
+Parli,Bid,town,II,7.81,90975
+Jaynagar Mazilpur,S.T.Four Parganas,urban_agglomeration,II,25.88,90522
+Jaynagar,S.T.Four Parganas,town,II,5.85,25922
+Harihar,Davanagere,urban_agglomeration,II,22.86,90502
+Harihar,Davanagere,town,II,14.62,83219
+Harihar,Davanagere,town,II,7.78,77447
+Kadayanallur,Tirunelveli,town,II,52.25,90364
+Bela Pratapgarh,Pratapgarh,urban_agglomeration,II,17.51,90334
+Bela Pratapgarh,Pratapgarh,town,II,12.0,76133
+Kavali,S.P.S.Nellore,urban_agglomeration,II,22.95,90099
+Kavali,S.P.S.Nellore,town,II,22.95,82336
+Kadiri,Anantapur,town,II,25.88,89429
+Kairana,Muzzafarnagar,town,II,7.11,89000
+Nirmal,Adilabad,town,II,14.25,88433
+Sahibganj,Sahibganj,town,II,4.25,88214
+Katwa,Barddhaman,urban_agglomeration,II,9.46,88088
+Katwa,Barddhaman,town,II,8.43,81615
+Sangrur,Sangrur,town,II,18.0,88043
+Aruppukkottai,Virudhunagar,town,II,14.96,87722
+Faridkot,Faridkot,town,II,18.14,85435
+Anjar,Kachchh,town,II,17.81,87183
+Baruipur,South Twenty,urban_agglomeration,II,21.218,87009
+Baruipur,South Twenty,town,II,9.5,53128
+Balrampur,Balrampur,urban_agglomeration,II,45.11,86790
+Balrampur,Balrampur,town,II,40.78,82488
+Balrampur,Balrampur,town,II,36.28,81054
+Hansi,Hisar,town,II,10.5,86770
+Anakapalle,Visakhapatnam,town,II,23.28,86519
+Dausa,Dausa,town,II,16.0,85960
+Mayiladuthurai,Nagapattinam,town,II,11.26,85632
+Hingoli,Hingoli,town,II,33.72,85103
+Kannauj,Kannauj,town,II,14.9,84862
+Dhoraji,Rajkot,town,II,79.46,84545
+Pilkhuwa,Ghaziabad,town,II,5.3,83736
+Chandpur,Bijnor,town,II,23.4,83441
+Suri,Birbhum,urban_agglomeration,II,12.498,83100
+Suri,Birbhum,town,II,9.47,67864
+Karauli,Karauli,town,II,35.0,82960
+Madhubani,Madhubani,urban_agglomeration,II,3.09,82806
+Madhubani,Madhubani,town,II,2.52,75736
+Mhow Cantt.,Indore,town,II,18.93,81702
+Gurdaspur,Gurdaspur,town,II,10.85,77928
+Gurdaspur !,Gurdaspur,town,II,10.85,75549
+Mawana,Meerut,town,II,7.5,81443
+Kadi,Mahesana,urban_agglomeration,II,18.43,81404
+Kadi,Mahesana,town,II,17.58,73228
+Palacole,West Godavari,urban_agglomeration,II,19.49,81199
+Palacole,West Godavari,town,II,4.69,61284
+Himatnagar,Saber Katha,town,II,8.82,81137
+Gobardanga,N.T. Four Parganas,urban_agglomeration,II,20.551,81081
+Gobardanga,N.T. Four Parganas,town,II,13.5,45377
+Sikandrabad,Bulandshahr,town,II,1.14,81028
+Dholka,Ahmadabad,urban_agglomeration,II,20.85,80945
+Dholka,Ahmadabad,town,II,15.29,79531
+Shahabad,Hardoi,town,II,9.7,80226
+Manmad,Nashik,town,II,28.7,80058
+Srikalahasti,Chittoor,town,II,12.92,80056
+Gokak,Belgaum,town,II,18.8,79121
+Tikamgarh,Tikamgarh,town,II,6.22,79106
+Washim,Washim,town,II,47.8,78387
+Savarkundla,Amrali,town,II,8.0,78354
+Faridpur,Bareilly,town,II,9.43,78249
+Bodhan,Nizamabad,town,II,21.36,77573
+Karwar,Uttara Kannada,urban_agglomeration,II,36.95,77139
+Karwar,Uttara Kannada,town,II,27.07,63755
+Rabkavi-Banhatti,Bagalkot,town,II,13.14,77004
+Shirpur-Warwade,Dhule,town,II,6.0,76905
+Visnagar,Mahesana,urban_agglomeration,II,9.06,76753
+Visnagar,Mahesana,town,II,7.9,63073
+Fazilka,Firozpur,town,II,11.53,76492
+Ratnagiri,Ratnagiri,town,II,10.49,76229
+Chintamani,Kolar,town,II,14.57,76068
+Sindhnur,Raichur,town,II,30.58,75837
+Bodinayakanur,Theni,town,II,7.23,75675
+Srivilliputhur,Virudhunagar,town,II,5.72,75396
+Dhrangadhra,Surendranagar,town,II,14.31,75133
+Jaora,Ratlam,urban_agglomeration,II,14.54,74907
+Jaora,Ratlam,town,II,10.04,72847
+Narnaul,Mahendragarh,town,II,12.67,74581
+Balotra,Barmer,town,II,29.01,74496
+Yadgir,Gulbarga,town,II,14.95,74294
+Harda,Harda,urban_agglomeration,II,9.72,74268
+Harda,Harda,town,II,5.83,68162
+Gudur,S.P.S.Nellore,urban_agglomeration,II,57.48,74037
+Gudur,S.P.S.Nellore,town,II,9.42,60625
+Ambejogai,Bid,town,II,10.18,73975
+Virudhachalam,Cuddalore,town,II,25.57,73585
+Bisalpur,Pilibhit,town,II,3.0,73551
+Samastipur,Samastipur,urban_agglomeration,II,4.15,73216
+Samastipur,Samastipur,town,II,3.45,67925
+Samastipur,Samastipur,town,II,3.45,62935
+Pattukkottai,Thanjavur,town,II,21.83,73135
+Pusad,Yavatmal,town,II,7.62,73046
+Tindivanam,Viluppuram,town,II,22.33,72796
+Chopda,Jalgaon,town,II,6.62,72783
+Virudhunagar,Virudhunagar,town,II,6.64,72296
+Sheopur,Sheopur,town,II,3.99,68820
+Channapatna,Bangalore Rural,town,II,8.42,71942
+Vrindavan,Mathura,urban_agglomeration,II,17.01,71688
+Vrindavan NPP,Mathura,town,II,13.5,63005
+Mandla,Mandla,urban_agglomeration,II,17.54,71579
+Mandla,Mandla,town,II,10.83,55133
+Mandla,Mandla,town,II,8.87,49463
+Krishnagiri,Krishnagiri,town,II,11.5,71323
+Karimganj,Karimganj,urban_agglomeration,II,9.98,71213
+Karimganj,Karimganj,town,II,6.09,56854
+Ratangarh,Churu,town,II,40.16,71124
+Chittur-Thathamangalam,Palakkad,urban_agglomeration,II,34.28,70893
+Chittur-Thathamangalam 33,Palakkad,town,II,14.71,32298
+Fatehabad,Fatehabad,town,II,10.36,70777
+Bapatla,Guntur,town,II,17.92,70777
+Koppal,Koppal,town,II,10.73,70698
+Badvel,Y.S.R,town,II,60.93,70626
+Tenkasi,Tirunelveli,town,II,26.13,70545
+Suratgarh,Ganganagar,town,II,11.0,70536
+Palani,Dindigul,town,II,6.63,70467
+Chamarajanagar,Chamarajanagar,town,II,18.76,69875
+Mangrol,Junagadh,urban_agglomeration,II,77.09,69779
+Mangrol,Junagadh,town,II,44.5,63794
+Basavakalyan,Bidar,town,II,17.21,69717
+Chaibasa,Pashchimi Singhbhum,town,II,9.2,69565
+Bina-Etawa,Sagar,urban_agglomeration,II,14.16,69564
+Bina-Etawa 56,Sagar,town,II,12.0,64529
+Shajapur,Shajapur,town,II,17.19,69263
+Sunam Udham Singh Wala,Sangrur,town,II,22.17,55455
+Bhawanipatna,Kalahandi,town,II,15.4,69045
+Jamkhandi,Bagalkot,town,II,9.39,68938
+Basmath,Hingoli,town,II,11.94,68846
+Dharmapuri,Dharmapuri,town,II,11.65,68619
+Nabha,Patiala,town,II,20.0,67972
+Karanja,Washim,town,II,13.55,67907
+Bishnupur,Bankura,town,II,22.02,67783
+Malkapur,Buldana,town,II,5.12,67740
+Modasa,Sabar Kantha,town,II,13.47,67648
+Buldana,Buldana,town,II,10.89,67431
+Dhenkanal,Dhenkanal,town,II,24.82,67414
+Uran Islampur,Sangli,town,II,40.42,67391
+Haveri,Haveri,town,II,26.19,67102
+Mannargudi,Thiruvarur,town,II,11.55,66999
+Jhalawar,Jhalawar,town,II,12.95,66919
+Tarn Taran,Tarn Taran,town,II,12.5,66847
+Dhampur,Bijnor,urban_agglomeration,II,8.14,66813
+Dhampur,Bijnor,town,II,3.87,50997
+Narsimhapur,Narsimhapur,urban_agglomeration,II,16.98,66736
+Narsimhapur,Narsimhapur,town,II,15.01,59966
+Narsimhapur,Narsimhapur,town,II,14.71,58665
+Koratla,Karimnagar,town,II,22.79,66504
+Chitrakoot Dham (Karwi),Chitrakoot,urban_agglomeration,II,12.07,66426
+Chitrakoot,Chitrakoot,town,II,7.77,57402
+Sahaswan,Budaun,town,II,7.45,66204
+Arambag,Hugli,town,II,34.75,66175
+Sangamner,Ahmadnagar,town,II,16.32,65804
+Gohana,Sonipat,town,II,11.51,65708
+Ladnu,Nagaur,town,II,25.0,65575
+Jaisalmer,Jaisalmer,town,II,62.38,65471
+Tamluk,Purba Medinipur,town,II,17.86,65306
+Sinnar,Nashik,town,II,50.09,65299
+Jagraon,Ludhiana,town,II,14.0,65240
+Tandur,Rangareddy,town,II,5.83,65115
+Rath,Hamirpur,town,II,8.12,65056
+Abu Road,Sirohi,urban_agglomeration,II,29.52,64785
+Abu Road,Sirohi,town,II,17.29,55599
+Abu Road,Sirohi,town,II,15.05,52363
+Palitana (M),Bhavnagar,town,II,12.95,64497
+Chomu,Jaipur,town,II,22.53,64417
+Tirupathur,Vellore,town,II,4.66,64125
+Armur,Nizamabad,urban_agglomeration,II,32.83,64023
+Armur,Nizamabad,town,II,18.78,43903
+Nawalgarh,Jhunjhunun,town,II,18.0,63948
+Chik Ballapur,Kolar,town,II,9.2,63652
+Dhubri,Dhubri,town,II,4.23,63388
+Borsad,Anand,town,II,24.89,63377
+Gadwal,Mahbubnagar,urban_agglomeration,II,6.14,63177
+Gadwal,Mahbubnagar,town,II,6.14,57569
+Sheikhpura,Sheikhpura,town,II,27.9,62927
+Sirsi,Uttara Kannada,town,II,11.99,62882
+Nipani,Belgaum,town,II,20.21,62865
+Bari,Dhaulpur,town,II,22.27,62721
+Chengalpattu,Kancheepuram,town,II,6.09,62579
+Vinukonda,Guntur,urban_agglomeration,II,37.53,62550
+Vinukonda,Guntur,town,II,37.53,59725
+Sherkot,Bijnor,town,II,6.0,62226
+Chidambaram,Cuddalore,town,II,4.82,62153
+Ujhani,Budaun,town,II,6.5,62039
+Laharpur,Sitapur,town,II,12.98,61990
+Kuchaman City,Nagaur,town,II,12.5,61969
+Nimbahera,Chittaurgarh,town,II,31.2,61949
+Kiratpur,Bijnor,urban_agglomeration,II,6.45,61946
+Kiratpur,Bijnor,town,II,4.45,61186
+Sidhpur,Patan,urban_agglomeration,II,22.08,61867
+Sidhpur,Patan,town,II,11.67,56402
+Attur,Salem,town,II,27.62,61793
+Raghunathpur,Puruliya,urban_agglomeration,II,30.38,61789
+Raghunathpur,Puruliya,town,II,12.95,25561
+Rayadurg,Anantapur,town,II,49.73,61749
+Barh,Patna,town,II,4.5,61470
+Mauranipur,Jhansi,urban_agglomeration,II,16.8,61449
+Mauranipur,Jhansi,town,II,5.53,58229
+Tilhar,Shahjahanpur,town,II,3.48,61444
+Ramanathapuram,Ramanathapuram,town,II,6.33,61440
+Shahade,Nandurbar,town,II,2.04,61376
+Shahabad,Gulbarga,urban_agglomeration,II,34.18,61262
+a) Shahabad,Gulbarga,town,II,8.7,47582
+Hasanpur,Jyotiba Phule Nagar,town,II,5.72,61243
+Jammalamadugu,Y.S.R,urban_agglomeration,II,42.14,61218
+Jammalama-,Y.S.R,town,II,24.82,46069
+Udumalaipettai,Tiruppur,town,II,7.41,61133
+Chhibramau,Kannauj,town,II,11.0,60986
+Bardoli,Surat,town,II,6.47,60821
+Mokameh,Patna,town,II,14.18,60678
+Bilimora,Navsari,urban_agglomeration,II,19.34,60391
+Bilimora,Navsari,town,II,16.0,53187
+Muhammadabad Gohna,Mau,urban_agglomeration,II,14.11,60351
+Muhammadabad,Mau,town,II,12.0,41780
+Panruti,Cuddalore,town,II,18.03,60323
+Ilkal,Bagalkot,town,II,11.77,60242
+Kosi Kalan,Mathura,urban_agglomeration,II,6.0,60074
+Kosi Kalan,Mathura,town,II,4.5,53307
+Jahangirabad,Bulandshahr,town,II,14.46,59858
+Shegaon,Buldana,town,II,5.83,59672
+Pachora,Jalgaon,town,II,5.04,59609
+Bheemunipatnam,Visakhapatnam,urban_agglomeration,II,23.8,59595
+(a ) Bheemuni-,Visakhapatnam,town,II,18.9,55082
+Bheemuni-patnam,Visakhapatnam,town,II,18.9,52110
+Tiptur,Tumkur,town,II,10.27,59543
+Gobichettipalayam,Erode,town,II,7.51,59523
+Gangoh,Saharanpur,town,II,6.0,59279
+Rajgarh,Churu,town,II,17.85,59193
+Panna,Panna,urban_agglomeration,II,10.0,59091
+Panna,Panna,town,II,4.5,50820
+Gohad,Bhind,town,II,14.91,58939
+Wani,Yavatmal,town,II,9.01,58840
+Upleta,Rajkot,town,II,50.57,58775
+Narasapur,West Godavari,town,II,11.32,58770
+Nuzvid,Krishna,town,II,8.69,58590
+Una,Junagadh,town,II,37.41,58528
+Sandila,Hardoi,town,II,24.62,58346
+Thiruvarur,Thiruvarur,town,II,10.47,58301
+Sardhana,Meerut,town,II,5.0,58252
+Sirhind Fatehgarh Sahib,Fatehgarh Sahib,town,II,28.4,58097
+Chikhli,Buldana,town,II,7.9,57889
+Lonavala,Pune,town,II,38.0,57698
+Sira,Tumkur,town,II,12.98,57554
+Lohardaga,Lohardaga,town,II,35.2,57411
+Sankarankoil,Tirunelveli,town,II,12.37,57277
+Mulbagal,Kolar,town,II,18.46,57276
+Kandukur,Prakasam,town,II,33.06,57246
+Kollegal,Chamarajanagar,town,II,27.56,57149
+Unjha,Mahesana,town,II,25.0,57108
+Hosakote,Bangalore Rural,town,II,14.28,56980
+Jalaun,Jalaun,town,II,6.34,56909
+Samalkot,East Godavari,town,II,14.08,56864
+Bobbili,Vizianagaram,town,II,25.6,56819
+Kalna,Barddhaman,town,II,4.4,56722
+Talegaon-Dabhade,Pune,town,II,10.0,56435
+Hiriyur,Chitradurga,town,II,20.22,56416
+Anjangaon,Amravati,town,II,3.34,56380
+Charkhi Dadri,Bhiwani,town,II,5.42,56337
+Bilari,Moradabad,urban_agglomeration,II,5.45,56244
+Bilari,Moradabad,town,II,3.45,37567
+Thiruvallur,Thiruvallur,town,II,10.75,56074
+Mandapeta,East Godavari,urban_agglomeration,II,21.65,56063
+Mandapeta,East Godavari,town,II,21.65,53633
+Rupnagar,Rupnagar,town,II,9.5,56038
+Dharapuram,Tiruppur,town,II,7.02,56007
+Viramgam,Ahmadabad,town,II,13.67,55821
+Biswan,Sitapur,town,II,7.77,55780
+Kandi,Murshidabad,town,II,12.97,55632
+Aonla,Bareilly,town,II,15.0,55629
+Barwani,Barwani,town,II,27.0,55504
+Petlad,Anand,town,II,9.19,55330
+Madhupur,Deoghar,town,II,12.01,55238
+Ganj Dundwara,Kanshiram Nagar,urban_agglomeration,II,4.55,55220
+Ganj Dundwara,Kanshiram Nagar,town,II,2.59,45385
+Challakere,Chitradurga,town,II,30.71,55194
+Namakkal,Namakkal,town,II,10.24,55145
+Chiplun,Ratnagiri,town,II,14.79,55139
+Pithapuram,East Godavari,urban_agglomeration,II,22.71,54859
+Pithapuram,East Godavari,town,II,19.57,52360
+Ramnagar,Nainital,town,II,2.43,54787
+Punganur,Chittoor,town,II,32.28,54746
+Ghatal,Paschim Medinipur,town,II,10.4,54591
+Sagar,Shimoga,town,II,17.41,54550
+Sihor,Bhavnagar,town,II,32.38,54547
+Deglur,Nanded,town,II,7.41,54493
+Baramati,Pune,town,II,4.35,54415
+Jalor,Jalor,town,II,16.99,54081
+Samana,Patiala,town,II,5.5,54072
+Rajampet,Y.S.R,urban_agglomeration,II,10.0,54050
+Rajampet,Y.S.R,town,II,10.0,47220
+Kanakapura,Ramanagaram,town,II,7.2,54014
+Umred,Nagpur,town,II,7.7,53971
+Karad,Satara,town,II,2.54,53879
+Parvathipuram,Vizianagaram,town,II,11.24,53844
+Didwana,Nagaur,urban_agglomeration,II,14.53,53749
+Didwana,Nagaur,town,II,14.5,53328
+Budhana,Muzaffarnagar,urban_agglomeration,II,7.61,53722
+Budhana,Muzaffarnagar,town,II,6.9,39867
+Dumraon,Buxar,town,II,15.33,53618
+Jaggaiahpet,Krishna,town,II,23.5,53530
+Goalpara,Goalpara,town,II,12.76,53430
+Tuni,East Godavari,town,II,7.02,53425
+Konch,Jalaun,town,II,2.95,53412
+Lachhmangarh,Sikar,town,II,16.26,53392
+Bhongir,Nalgonda,town,II,9.63,53339
+Seohara,Bijnor,urban_agglomeration,II,4.32,53296
+Seohara,Bijnor,town,II,2.72,48557
+Amalapuram,East Godavari,town,II,7.2,53231
+Arsikere,Hassan,urban_agglomeration,II,11.13,53216
+Arsikere,Hassan,town,II,9.49,51336
+Ashta,Sehore,urban_agglomeration,II,15.78,53184
+Ashta,Sehore,town,II,15.33,51824
+Manglaur,Hardwar,town,II,1.32,52971
+Venkatagiri,S.P.S.Nellore,urban_agglomeration,II,25.89,52688
+Venkatagiri,S.P.S.Nellore,town,II,25.89,51708
+Baduria,North Twenty Four,town,II,22.43,52493
+Siruguppa,Bellary,town,II,31.14,52492
+Sironj,Vidisha,town,II,9.99,52460
+Daudnagar,Aurangabad,town,II,13.96,52364
+Mudhol,Bagalkot,town,II,4.79,52199
+Phaltan,Satara,town,II,14.61,52118
+Devakottai,Sivaganga,town,II,12.42,51865
+Jiaganj-Azimganj,Murshidabad,town,II,11.66,51790
+Kalpi,Jalaun,town,II,9.73,51670
+Shorapur,Yadgir,town,II,13.32,51398
+Mandvi,Kachchh,town,II,14.89,51376
+Dabhoi,Vadodara,town,II,23.82,51240
+Shujalpur,Shajapur,town,II,7.74,51225
+Thirumangalam,Madurai,town,II,10.7,51194
+Sidlaghatta,Chikkaballapura,town,II,3.57,51159
+Khurai,Sagar,town,II,11.03,51108
+Rampura Phul,Bathinda,town,II,8.88,48450
+Hunsur,Mysore,town,II,11.76,50865
+Gulaothi,Bulandshahr,town,II,2.23,50823
+Nasirabad,Ajmer,town,II,22.93,50804
+Sivasagar,Sibsagar,town,II,10.95,50781
+Mahmudabad,Sitapur,town,II,12.78,50777
+Nanjangud,Mysore,town,II,14.08,50598
+Jaspur,Udham Singh Nagar,town,II,4.02,50523
+Atrauli,Aligarh,town,II,16.25,50412
+Baghpat,Baghpat,town,II,2.83,50310
+Rasipuram,Namakkal,town,II,8.16,50244
+Bhabua,Kaimur,town,II,7.12,50179
+Hodal,Palwal,town,II,5.39,50143

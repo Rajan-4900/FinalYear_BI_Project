@@ -1,0 +1,88 @@
+{% load report_tags %}
+<h2 class="section" id="sec-revenue"><span class="num">6</span>&nbsp;Revenue forecast</h2>
+
+{% if s.revenue.status == 'ok' %}
+<div class="warning"><strong>{{ s.revenue.disclaimer }}</strong> These are estimates of gross sales, not profit and not a guarantee. Rent, salaries, stock and other costs are not known, so net profit cannot be calculated.</div>
+{% if s.revenue.uses_default_assumptions %}
+<div class="note-box">There is no specific category for <strong>{{ s.revenue.business_type }}</strong>, so generic shop values were used (average bill {{ s.revenue.assumptions.avg_bill|inr }}). The figures below are especially rough.</div>
+{% endif %}
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Monthly gross sales</div><div class="value">{{ s.revenue.range_text }}</div><div class="note"><span class="tag tag-estimate">Estimate</span> middle value {{ s.revenue.monthly|inr }}</div></div>
+  <div class="kpi"><div class="label">Daily (monthly ÷ 30)</div><div class="value">{{ s.revenue.daily|inr }}</div><div class="note"><span class="tag tag-estimate">Estimate</span></div></div>
+  <div class="kpi"><div class="label">Confidence</div><div class="value">{{ s.revenue.confidence_label }}</div><div class="note"><span class="tag tag-estimate">Estimate</span> medium only when the key inputs have sources</div></div>
+  <div class="kpi"><div class="label">Customers per day</div><div class="value">{{ s.revenue.customers_per_day.value|floatformat:0 }}</div><div class="note"><span class="tag tag-estimate">Estimate</span> typical {{ s.revenue.customers_per_day.typical.low|floatformat:0 }}–{{ s.revenue.customers_per_day.typical.high|floatformat:0 }} ({{ s.revenue.customers_per_day.typical.status }})</div></div>
+  <div class="kpi"><div class="label">Engine risk level</div><div class="value">{{ s.revenue.risk_level }}</div><div class="note"><span class="tag tag-estimate">Estimate</span></div></div>
+  <div class="kpi"><div class="label">Business health</div><div class="value">{{ s.revenue.business_health }}</div><div class="note"><span class="tag tag-estimate">Estimate</span></div></div>
+</div>
+
+<h3>What the forecast means {% include "reports/sections/_src.html" with st=t.revenue %}</h3>
+<p>{{ t.revenue.data.revenue_explanation|highlight }}</p>
+
+<h3>Scenarios</h3>
+{% if s.revenue.scenarios %}
+<table>
+  <thead><tr><th>Scenario</th><th class="num">Gross sales / month</th><th>How it is derived</th></tr></thead>
+  <tbody>
+    <tr><td>Conservative</td><td class="num">{{ s.revenue.scenarios.conservative|inr }}</td><td class="small">Every input at its pessimistic end</td></tr>
+    <tr><td><strong>Base</strong></td><td class="num"><strong>{{ s.revenue.scenarios.base|inr }}</strong></td><td class="small">Middle values of every input</td></tr>
+    <tr><td>Optimistic</td><td class="num">{{ s.revenue.scenarios.optimistic|inr }}</td><td class="small">Every input at its optimistic end</td></tr>
+  </tbody>
+</table>
+<p>{{ t.revenue.data.scenario_explanation|highlight }}</p>
+{% if charts.scenarios %}
+<figure>
+  <img class="chart" src="{{ charts.scenarios }}" alt="Revenue scenarios">
+  <figcaption>Figure 6.1 – Monthly gross sales scenarios. The range comes from the inputs' own low and high values; unsourced inputs make it wider. It is not a statistical confidence interval. <span class="tag tag-estimate">Estimate</span></figcaption>
+</figure>
+{% endif %}
+{% else %}
+<p class="unavailable">Data unavailable for this analysis. The estimate returned no usable range.</p>
+{% endif %}
+
+{% if charts.revenue_views %}
+<h3>Projected revenue over time in the area</h3>
+<figure>
+  <img class="chart" src="{{ charts.revenue_views }}" alt="Projected revenue by business category: live, daily, weekly and monthly views">
+  <figcaption>Figure 6.2 – The Business Analytics graph for this location: projected revenue of the {{ s.revenue_timeseries.places_estimated }} businesses the engine estimated within {{ s.location.radius_m|floatformat:0 }} m, by category, today so far, by hour, by weekday and by week of the month (Asia/Kolkata time, generated {{ s.revenue_timeseries.generated_at }}). It spreads the engine's daily estimates with its hourly pattern and fixed weekday/weekend multipliers; confidence: {{ s.revenue_timeseries.confidence.level }}. <span class="tag tag-estimate">Estimate</span> A model projection, not sales data.</figcaption>
+</figure>
+{% endif %}
+
+<h3>Why this number?</h3>
+{% if s.revenue.breakdown %}
+<table>
+  <thead><tr><th>Step</th><th class="num">Value (middle)</th><th>Basis</th></tr></thead>
+  <tbody>
+    <tr><td>People within {{ s.revenue.assumptions.catchment_km }} km</td><td class="num">{{ s.revenue.breakdown.people|floatformat:0 }}</td><td><span class="tag tag-estimate">Estimate</span> {{ s.revenue.breakdown.population_label }} ({{ s.revenue.breakdown.population_place }}, {{ s.revenue.breakdown.population_year }}), not street-level</td></tr>
+    <tr><td>Spend per person per month</td><td class="num">{{ s.revenue.breakdown.mpce|inr }}</td><td><span class="tag tag-observed">Source</span> HCES 2023-24, {{ s.revenue.breakdown.state }} {{ s.revenue.breakdown.setting }}</td></tr>
+    <tr><td>Share spent on this category × share spent locally</td><td class="num">{{ s.revenue.breakdown.category_share|pct:2 }} × {{ s.revenue.breakdown.local_share|pct }}</td><td><span class="tag tag-estimate">See assumptions</span></td></tr>
+    <tr><td>Local demand for this kind of shop</td><td class="num">{{ s.revenue.breakdown.local_demand|inr }}</td><td><span class="tag tag-estimate">Estimate</span> per month</td></tr>
+    <tr><td>This shop's share (Huff model)</td><td class="num">{{ s.revenue.breakdown.market_share|pct:1 }}</td><td><span class="tag tag-estimate">Estimate</span> {{ s.revenue.breakdown.competitor_count|floatformat:0 }} similar places mapped; ×{{ s.revenue.breakdown.unmapped_factor }} assumed to exist</td></tr>
+    <tr><td>From people nearby (local demand × share)</td><td class="num">{{ s.revenue.breakdown.resident_demand|inr }}</td><td><span class="tag tag-estimate">Estimate</span> per month</td></tr>
+    <tr><td>From elsewhere in the city</td><td class="num">{{ s.revenue.breakdown.away_demand|inr }}</td><td><span class="tag tag-estimate">Estimate</span> {{ s.revenue.breakdown.away_text }}</td></tr>
+    <tr><td>Demand estimate (the two added)</td><td class="num">{{ s.revenue.breakdown.demand|inr }}</td><td><span class="tag tag-estimate">Estimate</span> per month</td></tr>
+    <tr><td>Size limit ({{ s.revenue.breakdown.floor_area_sqft|floatformat:0 }} sq ft × {{ s.revenue.breakdown.sales_per_sqft_year|inr }}/sq ft/year ÷ 12)</td><td class="num">{{ s.revenue.breakdown.capacity|inr }}</td><td><span class="tag tag-estimate">Category default</span> per month</td></tr>
+    <tr><td><strong>Estimate (lower of the two: {{ s.revenue.breakdown.limiting_factor }})</strong></td><td class="num"><strong>{{ s.revenue.breakdown.estimate|inr }}</strong></td><td><span class="tag tag-estimate">Estimate</span></td></tr>
+    <tr><td>Customers per day at {{ s.revenue.assumptions.avg_bill|inr }} per bill</td><td class="num">{{ s.revenue.breakdown.daily_customers|floatformat:0 }}</td><td><span class="tag tag-estimate">Estimate</span>{% if not s.revenue.breakdown.customers_plausible %} outside the typical range: confidence lowered{% endif %}</td></tr>
+  </tbody>
+</table>
+{% else %}
+<p class="unavailable">The step-by-step breakdown is not available for this location.</p>
+{% endif %}
+
+<figure class="flow">{{ flows.revenue|safe }}
+  <figcaption>Flowchart D – How the public-data estimate turns population, spending and mapped shops into a sales range (business_intelligence/revenue_model).</figcaption>
+</figure>
+
+<h4>Assumptions and notes</h4>
+<ul>{% for n in t.revenue.data.assumption_notes %}<li>{{ n }}</li>{% endfor %}</ul>
+{% if s.revenue.positive_factors or s.revenue.negative_factors %}
+<div class="two-col small">
+  <div><strong>Factors the engine rates positively</strong><ul>{% for f in s.revenue.positive_factors %}<li>{{ f }}</li>{% empty %}<li>None reported</li>{% endfor %}</ul></div>
+  <div><strong>Factors the engine rates negatively</strong><ul>{% for f in s.revenue.negative_factors %}<li>{{ f }}</li>{% empty %}<li>None reported</li>{% endfor %}</ul></div>
+</div>
+{% endif %}
+<p class="small muted">Not used in this report: the revenue API's <code>conversion_rate</code>, <code>customer_quality</code>, <code>dynamic_avg_spend</code> and <code>effective_customers</code> fields, which the code marks as proxies ({% for k, v in s.revenue.excluded_proxy_fields.items %}{{ k }}: {{ v }}{% if not forloop.last %}; {% endif %}{% endfor %}). The map footer's "Est. Monthly Revenue" is the sum of the same engine's estimates for the popular places listed on the map, not a forecast for this business.</p>
+{% else %}
+<p class="unavailable">Data unavailable for this analysis. {{ s.revenue.reason }}</p>
+{% endif %}
