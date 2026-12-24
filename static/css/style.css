@@ -6901,10 +6901,13 @@ body.cinematic-mode .explore-mode-btn {
 .business-recommendations-section .business-opportunity-card { padding: 0 !important; gap: 0 !important; }
 .business-recommendations-section .business-opportunity-card > .card-header,
 .business-recommendations-section .business-opportunity-card > .card-body { margin: 0 !important; }
-/* Keep ₹ figures on one line in the 3-column strip. */
+/* Keep ₹ figures on one line in the stats strip. */
 .business-opportunity-card .row.g-2 > [class*="col-"] { padding-left: 4px; padding-right: 4px; min-width: 0; }
 .business-opportunity-card .row.g-2 strong, .business-opportunity-card .row.g-2 .text-info, .business-opportunity-card .row.g-2 .text-warning {
     font-size: 0.95rem !important; white-space: nowrap; letter-spacing: -0.01em; }
+/* The revenue range is a long string: it gets its own full-width row and may wrap on narrow cards. */
+.business-opportunity-card .row.g-2 .rec-stat-revenue { border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 10px; margin-bottom: 4px; }
+.business-opportunity-card .row.g-2 .rec-stat-revenue strong { white-space: normal; overflow-wrap: anywhere; }
 
 /* ===== Business Synergy Intelligence (static/js/synergy.js) ===== */
 .syn-level-strong { --syn: #34d399; } .syn-level-moderate { --syn: #22d3ee; }

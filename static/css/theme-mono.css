@@ -89,6 +89,27 @@ body.theme-mono .dashboard-sidebar { overflow-x: hidden !important; }
 @media (min-width: 992px) {
     body.theme-mono .navbar-base { height: 56px !important; min-height: 56px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 }
+/* Phones and tablets: the same 56px in a single row (brand, theme toggle, menu button). When it
+   wrapped to two rows it covered the dashboard's sidebar button. It still grows when the menu opens. */
+@media (max-width: 991.98px) {
+    body.theme-mono .navbar-base { min-height: 56px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+    body.theme-mono .navbar-base .container-custom { min-height: 55px !important; padding-left: 16px !important; padding-right: 16px !important; }
+    body.theme-mono .navbar-base .navbar-brand { padding: 0 !important; margin-right: 0 !important; min-height: 55px !important; display: inline-flex !important; align-items: center !important; font-size: clamp(13px, 4.4vw, 20px) !important; }
+    body.theme-mono .navbar-base .navbar-toggler { padding: 3px 10px !important; }
+    body.theme-mono .navbar-base .navbar-collapse { max-height: calc(100vh - 56px) !important; padding: 8px 0 16px !important; }
+    body.theme-mono .navbar-base .navbar-collapse.show { overflow-y: auto !important; }
+    /* Open menu: one left-aligned column, with the account menu expanding in place */
+    body.theme-mono #navbarMain > div { flex-direction: column !important; align-items: stretch !important; margin: 0 !important; }
+    body.theme-mono #navbarMain .navbar-nav { align-items: stretch !important; }
+    body.theme-mono #navbarMain .nav-user-dropdown { display: block !important; }
+    body.theme-mono #navbarMain .nav-user-menu { position: static !important; transform: none !important; width: 100% !important; }
+}
+@media (max-width: 359.98px) {
+    body.theme-mono .navbar-base .container-custom { padding-left: 12px !important; padding-right: 12px !important; }
+    body.theme-mono .navbar-base .navbar-brand i { margin-right: 4px !important; }
+    body.theme-mono .navbar-base .dm-toggle { margin-right: 2px !important; margin-left: auto !important; }
+    body.theme-mono .navbar-base .navbar-toggler { padding: 3px 6px !important; }
+}
 body.theme-mono .feature-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important; }
 body.theme-mono :is(.feature-hero, .home-hero) { container-type: inline-size !important; }
 body.theme-mono .home-hero {
@@ -132,15 +153,26 @@ body.theme-mono :is(.business-opportunity-card .row.g-2 strong, .business-opport
 body.theme-mono :is(.fav-meta, .syn-fine, .syn-kind, .r3d-sub, .r3d-confidence, .r3d-legend, .r3d-hint, .footer-bottom,
     .business-opportunity-card .border-top) { font-size: var(--text-xs) !important; }
 body.theme-mono :is(.business-opportunity-card .row.g-2 strong, .business-opportunity-card .row.g-2 span[class*="text-"]) { font-size: var(--text-base) !important; }
+/* Phones: scale the figures with the screen so they stay inside their half of the card */
+@media (max-width: 576px) {
+    body.theme-mono .business-opportunity-card .row.g-2 :is(strong, span[class*="text-"]) {
+        font-size: clamp(12px, 4vw, 16px) !important; white-space: normal !important; overflow-wrap: anywhere !important;
+    }
+}
 body.theme-mono :is(.r3d-kpi strong, .syn-kpis strong, .stat-value) { font-size: var(--text-lg) !important; color: inherit !important; -webkit-text-fill-color: currentColor !important; background: none !important; }
 
 /* ---------------------------------------------------- navigation and sidebar ---- */
 body.theme-mono .navbar-base { background: var(--color-2) !important; border-bottom: var(--space-1) solid var(--line-light) !important; backdrop-filter: none !important; }
 body.theme-mono .navbar-base .nav-link { color: var(--on-light-2) !important; background: transparent !important; }
 body.theme-mono .navbar-base .nav-link:hover { color: var(--color-1) !important; }
+/* Signed-in account button: its original near-white text vanished on the light navbar */
+body.theme-mono .nav-user-btn { color: var(--color-1) !important; border-color: var(--line-light) !important; }
+body.theme-mono .nav-user-btn:is(:hover, :focus, [aria-expanded="true"]) { border-color: var(--color-1) !important; }
+body.theme-mono .nav-user-chevron { color: var(--on-light-2) !important; }
 body.theme-mono :is(.navbar-brand, .navbar-brand i, .sidebar-brand, .sidebar-brand i) { color: var(--color-1) !important; }
 body.theme-mono .navbar-toggler { border: var(--space-1) solid var(--color-1) !important; border-radius: var(--radius-md) !important; }
 body.theme-mono .navbar-toggler-icon { filter: invert(1) !important; }
+html[data-theme="dark"] body.theme-mono .navbar-toggler-icon { filter: none !important; }
 
 body.theme-mono .dashboard-sidebar { background: var(--color-2) !important; border-right: var(--space-1) solid var(--line-light) !important; }
 body.theme-mono .sidebar-brand { border-bottom: var(--space-1) solid var(--line-light) !important; }

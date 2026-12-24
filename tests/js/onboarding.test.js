@@ -232,3 +232,50 @@ test('normal page elements receive clicks freely when tour is inactive', () => {
     assert.strictEqual(w.Onboarding.isActive, false, 'Tour remains inactive');
 });
 
+
+// jsdom has no layout, so give the target and card fixed geometry
+function setupLayout({ width, height, cardHeight = 300, targetTop }) {
+    const { w } = setup({ completed: true });
+    w.innerWidth = width;
+    w.innerHeight = height;
+    const frames = [];
+    w.requestAnimationFrame = (cb) => frames.push(cb);
+    w.cancelAnimationFrame = () => {};
+    w.scrollBy = () => {};
+    const target = w.document.getElementById('chat-toggle-btn');
+    const state = { top: targetTop };
+    target.getBoundingClientRect = () => ({
+        top: state.top, bottom: state.top + 60, left: 200, right: 260, width: 60, height: 60
+    });
+    const popover = w.document.getElementById('onboarding-popover');
+    Object.defineProperty(popover, 'offsetWidth', { value: Math.min(380, width - 24) });
+    Object.defineProperty(popover, 'offsetHeight', { value: cardHeight });
+    const runFrame = () => frames.splice(0).forEach((cb) => cb());
+    return { w, state, popover, runFrame, spotlight: w.document.getElementById('onboarding-spotlight') };
+}
+
+test('spotlight follows a target that moves after it was first measured', () => {
+    const { w, state, runFrame, spotlight } = setupLayout({ width: 393, height: 680, targetTop: 150 });
+    w.Onboarding.start(6);
+    assert.strictEqual(spotlight.style.top, '144px');
+
+    state.top = 200;
+    runFrame();
+    assert.strictEqual(spotlight.style.top, '194px');
+});
+
+test('on phones the card docks to the bottom, or the top when the target is down there', () => {
+    const high = setupLayout({ width: 393, height: 680, targetTop: 150 });
+    high.w.Onboarding.start(6);
+    assert.strictEqual(high.popover.style.top, `${680 - 300 - 12}px`);
+
+    const low = setupLayout({ width: 393, height: 680, targetTop: 540 });
+    low.w.Onboarding.start(6);
+    assert.strictEqual(low.popover.style.top, '12px');
+});
+
+test('phones get touch-specific copy for the navigation step', () => {
+    const { w } = setupLayout({ width: 393, height: 680, targetTop: 150 });
+    w.Onboarding.start(1);
+    assert.match(w.document.getElementById('onboarding-popover-title').textContent, /Menu/i);
+});

@@ -11,6 +11,8 @@
 
     const STORAGE_KEY = 'crowd_heatmap_onboarding_completed';
     const AUTO_START_DELAY_MS = 800;
+    const COMPACT_MAX_WIDTH = 576; // keep in sync with the media query in onboarding.css
+    const SETTLE_MS = 1500; // how long after a step opens the page may still be moving its target
 
     const STEPS = [
         {
@@ -20,6 +22,7 @@
             badge: 'Start',
             body: 'Discover how to navigate live crowd heatmaps, explore 3D revenue analytics, find top business recommendations, and generate comprehensive PDF intelligence reports.',
             tip: 'Use Arrow keys (Left / Right) to navigate and Esc to exit anytime.',
+            compact: { tip: 'Tap Next to continue, or the × to leave the tour anytime.' },
             target: '#dashboard-launchpad',
             fallbackTarget: '.feature-hero',
             placement: 'center',
@@ -32,6 +35,12 @@
             badge: 'Navigation',
             body: 'Use the sidebar to effortlessly navigate between the Dashboard Launchpad, Live Heatmap, Business Analytics, AI Recommendations, Startup Feasibility Form, and Saved Favorites.',
             tip: 'On mobile, open the sidebar using the hamburger icon in the top bar.',
+            compact: {
+                title: 'Main <strong>Menu</strong>',
+                target: '.navbar-toggler',
+                body: 'Tap the menu button to reach Home, the Dashboard, your saved Favorites and your account.',
+                tip: 'You can replay this tour anytime from Guide in this menu.'
+            },
             target: '.dashboard-sidebar .sidebar-nav',
             fallbackTarget: ['#sidebar-toggle-btn', '.navbar-base .navbar-nav', '.navbar-toggler'],
             placement: 'right'
@@ -53,6 +62,7 @@
             subtitle: 'Extended Huff Model & Live Projections',
             badge: '3D Graph',
             body: 'Explore real-time projected revenue in an interactive 3D bar chart across Live (5-second WebSockets), Daily, Weekly, and Monthly views, paired with surrounding commercial synergy scores.',
+            compact: { tip: 'Drag with your finger to rotate the 3D space, or pinch to zoom.' },
             tip: 'Drag with your mouse or finger to rotate the 3D space, or scroll to zoom.',
             target: '#btn-show-ai-recommender',
             fallbackTarget: '#sidebar-ai-link',
@@ -119,10 +129,11 @@
             this.popoverEl = null;
             this.welcomeModalEl = null;
             this.targetEl = null;
-            this.scrollFrame = null;
+            this.trackFrame = null;
+            this.settleUntil = 0;
+            this.lastRectKey = '';
             this.boundKeyHandler = this._handleKeyDown.bind(this);
             this.boundResizeHandler = this._handleResize.bind(this);
-            this.boundScrollHandler = this._handleScroll.bind(this);
         }
 
         init() {
@@ -337,7 +348,6 @@
 
             window.addEventListener('keydown', this.boundKeyHandler);
             window.addEventListener('resize', this.boundResizeHandler);
-            window.addEventListener('scroll', this.boundScrollHandler, true);
 
             this._renderStep();
         }
@@ -352,7 +362,7 @@
 
             window.removeEventListener('keydown', this.boundKeyHandler);
             window.removeEventListener('resize', this.boundResizeHandler);
-            window.removeEventListener('scroll', this.boundScrollHandler, true);
+            this._stopTracking();
 
             this.markCompleted();
 
@@ -387,8 +397,9 @@
         }
 
         _renderStep() {
-            const step = STEPS[this.currentStep];
-            if (!step || !this.popoverEl) return;
+            const baseStep = STEPS[this.currentStep];
+            if (!baseStep || !this.popoverEl) return;
+            const step = this._isCompact() ? Object.assign({}, baseStep, baseStep.compact) : baseStep;
 
             // First target that exists and is visible on this page; none means a centered card
             const targetEl = step.placement === 'center' ? null : this._resolveTarget(step);
@@ -442,6 +453,7 @@
             this.targetEl = targetEl;
             this._scrollTargetIntoView(targetEl);
             this._positionTour(targetEl, step.placement, step.showArrow !== false);
+            this._startTracking();
 
             try {
                 window.dispatchEvent(new CustomEvent('onboarding:step_change', {
@@ -480,25 +492,86 @@
             const tourLayers = [this.backdropEl, this.spotlightEl, this.popoverEl, this.welcomeModalEl];
             const topEl = document.elementsFromPoint(x, y)
                 .find(node => !tourLayers.some(layer => layer && layer.contains(node)));
-            return !topEl || el === topEl || el.contains(topEl);
+            if (!topEl || el === topEl || el.contains(topEl)) return true;
+            // Hidden by the fixed navbar only until the page scrolls back up
+            const navbar = document.querySelector('.navbar-base');
+            return !!navbar && navbar.contains(topEl) && !this._isFixed(el) &&
+                rect.top + (window.scrollY || 0) >= this._navbarBottom();
+        }
+
+        _isCompact() {
+            return (window.innerWidth || 1200) <= COMPACT_MAX_WIDTH;
+        }
+
+        _isFixed(el) {
+            for (let node = el; node && node !== document.body; node = node.parentElement) {
+                if (window.getComputedStyle(node).position === 'fixed') return true;
+            }
+            return false;
+        }
+
+        /** Bottom edge of the fixed navbar (it wraps to two rows on narrow phones). */
+        _navbarBottom() {
+            const navbar = document.querySelector('.navbar-base');
+            return navbar ? Math.max(0, navbar.getBoundingClientRect().bottom) : 0;
         }
 
         _scrollTargetIntoView(targetEl) {
-            if (!targetEl || typeof targetEl.scrollIntoView !== 'function') return;
+            if (!targetEl || this._isFixed(targetEl)) return;
             const rect = targetEl.getBoundingClientRect();
             const viewportHeight = window.innerHeight || 800;
-            // Leave room for the sticky navbar at the top
-            if (rect.top < 64 || rect.bottom > viewportHeight - 16) {
-                // Park the target just below the navbar so the card has room under it
-                // (on a phone a centered target leaves no space above or below).
-                // 'instant' so the rect measured right after is already final.
-                const previousMargin = targetEl.style.scrollMarginTop;
-                targetEl.style.scrollMarginTop = '96px';
-                try {
-                    targetEl.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
-                } catch (e) {}
-                targetEl.style.scrollMarginTop = previousMargin;
+            const pad = 8;
+            const areaTop = this._navbarBottom() + pad;
+            // On phones the card is docked at the bottom, so the free area ends above it
+            const areaBottom = this._isCompact()
+                ? viewportHeight - this.popoverEl.offsetHeight - 12 - pad
+                : viewportHeight - 16;
+            if (rect.top >= areaTop && rect.bottom <= areaBottom) return;
+
+            // Phones: center it in the free area. Otherwise park it just below the navbar,
+            // which leaves room for the card underneath.
+            const desiredTop = this._isCompact()
+                ? Math.max(areaTop, (areaTop + areaBottom - rect.height) / 2)
+                : areaTop + 24;
+            const delta = Math.round(rect.top - desiredTop);
+            if (!delta) return;
+            // 'instant' so the rect measured right after is already final
+            window.scrollBy({ top: delta, left: 0, behavior: 'instant' });
+        }
+
+        /**
+         * Keep the spotlight and card glued to the target. Its position can change without a
+         * scroll or resize event: the dashboard tiles slide in as they enter the viewport, and
+         * mobile browsers move fixed elements when their toolbars collapse.
+         */
+        _startTracking() {
+            this._stopTracking();
+            if (!this.targetEl || typeof window.requestAnimationFrame !== 'function') return;
+            this.settleUntil = Date.now() + SETTLE_MS;
+            this.lastRectKey = this._rectKey();
+            const tick = () => {
+                if (!this.isActive || !this.targetEl) return;
+                this.trackFrame = window.requestAnimationFrame(tick);
+                const key = this._rectKey();
+                if (key === this.lastRectKey) return;
+                if (Date.now() < this.settleUntil) this._scrollTargetIntoView(this.targetEl);
+                this.lastRectKey = this._rectKey();
+                const step = STEPS[this.currentStep];
+                this._positionTour(this.targetEl, step.placement, step.showArrow !== false);
+            };
+            this.trackFrame = window.requestAnimationFrame(tick);
+        }
+
+        _stopTracking() {
+            if (this.trackFrame && typeof window.cancelAnimationFrame === 'function') {
+                window.cancelAnimationFrame(this.trackFrame);
             }
+            this.trackFrame = null;
+        }
+
+        _rectKey() {
+            const r = this.targetEl.getBoundingClientRect();
+            return [r.top, r.left, r.width, r.height, this.popoverEl.offsetHeight].map(Math.round).join();
         }
 
         _positionTour(targetEl, preferredPlacement, showArrow) {
@@ -557,11 +630,18 @@
             const opposite = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
             const preferred = fits.hasOwnProperty(preferredPlacement) ? preferredPlacement : 'bottom';
             const order = [preferred, opposite[preferred], 'bottom', 'top', 'right', 'left'];
-            let placement = order.find(p => fits[p]) || null;
+            const compact = this._isCompact();
+            let placement = compact ? null : order.find(p => fits[p]) || null;
 
             let top;
             let left;
-            if (placement === 'bottom' || placement === 'top') {
+            if (compact) {
+                // Phones: dock the card to the bottom edge, or to the top when the
+                // target itself sits down there (e.g. the chat button)
+                const dockedTop = viewportHeight - popoverHeight - margin;
+                left = (viewportWidth - popoverWidth) / 2;
+                top = rect.bottom + pad > dockedTop && rect.top > margin + popoverHeight ? margin : dockedTop;
+            } else if (placement === 'bottom' || placement === 'top') {
                 top = placement === 'bottom' ? rect.bottom + gap : rect.top - gap - popoverHeight;
                 left = centerX - popoverWidth / 2;
             } else if (placement === 'left' || placement === 'right') {
@@ -616,18 +696,6 @@
         _handleResize() {
             if (!this.isActive) return;
             this._renderStep();
-        }
-
-        _handleScroll() {
-            if (!this.isActive || !this.targetEl || this.scrollFrame) return;
-            // Keep the spotlight and card glued to the target while the page scrolls
-            this.scrollFrame = window.requestAnimationFrame(() => {
-                this.scrollFrame = null;
-                const step = STEPS[this.currentStep];
-                if (this.isActive && this.targetEl && step) {
-                    this._positionTour(this.targetEl, step.placement, step.showArrow !== false);
-                }
-            });
         }
     }
 

@@ -2278,17 +2278,17 @@ function createOpportunityCard(rec, lat, lon) {
                             <span>Best spot near ${escapeHtml(rec.locality || 'the selected area')} · ${targetLat.toFixed(4)}, ${targetLon.toFixed(4)}</span>
                         </div>
                         <div class="row g-2 text-center my-2 p-2 rounded" style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05);">
-                            <div class="col-4">
+                            <div class="col-12 rec-stat-revenue">
                                 <div class="text-muted" style="font-size: 0.7rem;">Est. revenue</div>
                                 <strong class="text-success rec-revenue-range" style="font-size: 0.85rem;">${escapeHtml(rec.range_text || `${money(rec.starting_monthly_revenue)}/month (estimated)`)}</strong>
                                 <div class="text-muted" style="font-size: 0.65rem;">mid ${money(rec.starting_monthly_revenue)}</div>
                             </div>
-                            <div class="col-4 border-start border-end border-secondary">
+                            <div class="col-6 border-end border-secondary">
                                 <div class="text-muted" style="font-size: 0.7rem;">Est. profit</div>
                                 <span class="text-info" style="font-size: 0.9rem;">${money(rec.estimated_monthly_profit)}</span>
                                 <div class="text-muted" style="font-size: 0.65rem;">/month</div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-6">
                                 <div class="text-muted" style="font-size: 0.7rem;">Break-even</div>
                                 <strong class="text-warning" style="font-size: 0.95rem;">${breakEven}</strong>
                                 <div class="text-muted" style="font-size: 0.65rem;">setup ${money(rec.setup_cost_estimate)}</div>

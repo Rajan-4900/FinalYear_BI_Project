@@ -541,15 +541,73 @@
     align-items: center;
 }
 
-/* Mobile adjustments */
+/* A quick second tap on Next must not double-tap-zoom the page (iOS) */
+.onboarding-popover,
+.onboarding-popover button,
+.onboarding-welcome-modal,
+.onboarding-welcome-modal button {
+    touch-action: manipulation;
+}
+
+.onboarding-popover {
+    overscroll-behavior: contain;
+}
+
+/* Mobile adjustments (breakpoint matches COMPACT_MAX_WIDTH in onboarding.js) */
 @media (max-width: 576px) {
-    /* The script places the card next to the target and clamps it on screen */
+    /* The script docks the card to the bottom or top edge, clear of the target */
     .onboarding-popover {
-        width: calc(100vw - 24px);
-        padding: 18px;
+        width: calc(100% - 24px);
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+        padding: 16px;
+    }
+
+    /* Swiping the dim must not scroll the target away */
+    .onboarding-backdrop {
+        touch-action: none;
+    }
+
+    .onboarding-title {
+        font-size: 20px;
+    }
+
+    .onboarding-subtitle {
+        font-size: 11px;
+        margin-bottom: 8px;
     }
 
     .onboarding-body {
-        margin-bottom: 14px;
+        line-height: 1.45;
+        margin-bottom: 12px;
+    }
+
+    .onboarding-footer {
+        padding-top: 12px;
+        flex-wrap: nowrap;
+    }
+
+    /* The close button does the same; this keeps the footer on one row */
+    .btn-onboarding-skip {
+        display: none;
+    }
+
+    .onboarding-close-btn {
+        min-width: 40px;
+        min-height: 40px;
+        margin: -8px -8px -8px 4px;
+    }
+
+    .btn-onboarding-prev,
+    .btn-onboarding-next {
+        min-height: 40px;
+    }
+}
+
+/* Short phones: leave room for the highlighted target */
+@media (max-width: 576px) and (max-height: 640px) {
+    .onboarding-tip,
+    .onboarding-subtitle {
+        display: none;
     }
 }
