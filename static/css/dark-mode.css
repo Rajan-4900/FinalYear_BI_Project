@@ -28,6 +28,17 @@ html[data-theme="dark"] body.theme-mono :is(.onboarding-popover, .onboarding-wel
     --on-light-2: rgba(0, 0, 0, 0.72); --on-light-3: rgba(0, 0, 0, 0.6); --line-light: rgba(0, 0, 0, 0.16);
     --text-primary: #000000; --primary-blue: #000000; --accent-color: #000000;
 }
+/* The startup form panel is white in both modes, so it needs the light palette throughout
+   (style.css hard-codes its white background; the text was following dark mode and vanished). */
+html[data-theme="dark"] body.theme-mono .dashboard-form-panel {
+    color-scheme: light;
+    --color-1: #000000; --color-2: #FFFFFF;
+    --on-light-2: rgba(0, 0, 0, 0.72); --on-light-3: rgba(0, 0, 0, 0.6); --line-light: rgba(0, 0, 0, 0.16);
+    --danger-on-light: #B3261E;
+    --bg-secondary: #FFFFFF; --bg-tertiary: #FFFFFF; --text-primary: #000000; --border-color: rgba(0, 0, 0, 0.16);
+}
+/* Bootstrap's alert close icon is a black image: use its own white variant on dark alerts */
+html[data-theme="dark"] body.theme-mono .btn-close { filter: var(--bs-btn-close-white-filter); }
 /* dark islands: panels designed as black-on-white inversions stay dark instead of turning white */
 html[data-theme="dark"] body.theme-mono :is(.r3d, .r3d-stage) {
     --color-1: #141416; --color-2: #FFFFFF;

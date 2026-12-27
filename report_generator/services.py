@@ -39,6 +39,7 @@ FAVORITES_STAGES = [
     ('collect', 'Analysing your saved places'),
     ('writing', 'Comparing places and building SWOT'),
     ('pdf', 'Creating PDF'),
+    ('detailed', 'Creating the detailed copy'),
     ('validate', 'Validating PDF'),
     ('ready', 'Report ready'),
 ]
@@ -77,7 +78,7 @@ def fail_stale():
         status=Report.FAILED, error_message='Report generation was interrupted. Please try again.', screenshot=None)
 
 
-def create_report(owner_id, request_data, screenshot_png, capture_meta, kind=None, places=None):
+def create_report(owner_id, request_data, screenshot_png, capture_meta, kind=None, places=None, owner_name=''):
     """Admit and queue a report, then start generating it. Raises ReportLimitError."""
     kind = kind or Report.SINGLE
     with _admission_lock:
@@ -95,6 +96,7 @@ def create_report(owner_id, request_data, screenshot_png, capture_meta, kind=Non
 
         report = Report.objects.create(
             owner_id=owner_id,
+            owner_name=owner_name,
             source=request_data['source'],
             status=Report.QUEUED,
             kind=kind,
@@ -190,14 +192,7 @@ def _generate(report):
     texts = ai_writer.write_report_text(snapshot, risks)
     _mark(report, 'writing')
 
-    steps = texts['stages']['roadmap']['data']['steps']
-    phases = content.timeline(steps)
-    charts = chart_generator.build_all(snapshot, risks, phases)
-    flows = flowchart_generator.build_all(snapshot)
-    _mark(report, 'visuals')
-
-    context = build_context(report, snapshot, texts, risks, charts, flows)
-    pdf, pages = render_pdf(context)
+    pdf, pages = render_single(report, snapshot, texts, risks, on_visuals=lambda: _mark(report, 'visuals'))
     _mark(report, 'pdf')
 
     name_probe = ' '.join(report.location_name.split())[:20]
@@ -206,6 +201,15 @@ def _generate(report):
         'Business Synergy Opportunity Analysis', 'Implementation roadmap', 'Risk analysis', name_probe])
     _mark(report, 'validate')
     return pdf, pages, texts['ai_status'] != 'unavailable'
+
+
+def render_single(report, snapshot, texts, risks, on_visuals=lambda: None):
+    """Charts, flowcharts and PDF of one location's full report. Returns (pdf, pages)."""
+    phases = content.timeline(texts['stages']['roadmap']['data']['steps'])
+    charts = chart_generator.build_all(snapshot, risks, phases)
+    flows = flowchart_generator.build_all(snapshot)
+    on_visuals()
+    return render_pdf(build_context(report, snapshot, texts, risks, charts, flows))
 
 
 def _generate_favorites(report):
@@ -223,6 +227,15 @@ def _generate_favorites(report):
     _mark(report, 'writing')
     pdf, pages = favorites_report.render(context)
     _mark(report, 'pdf')
+    try:
+        # Saving updated_at for each place keeps a long job from being treated as stale.
+        detailed, detailed_pages = favorites_report.build_detailed_copy(
+            report, results, pdf, progress=lambda: report.save(update_fields=['updated_at']))
+        validate_pdf(detailed)
+        report.detailed_pdf, report.detailed_page_count = detailed, detailed_pages
+    except Exception:  # an extra: the comparison report is still delivered without it
+        logger.exception('Detailed copy failed for report %s', report.id)
+    _mark(report, 'detailed')
     validate_pdf(pdf, required_phrases=['Favorites Comparison Report', 'Comparison of saved places']
                  + [r['place']['name'].split()[0][:15] for r in results if r['status'] == 'ok'][:3])
     _mark(report, 'validate')
@@ -310,6 +323,7 @@ def build_context(report, snapshot, texts, risks, charts, flows):
             'generated_at_utc': now.strftime('%Y-%m-%d %H:%M'),
             'collected_at_local': _fmt_time(collected),
             'reference': str(report.id)[:8].upper(),
+            'username': report.owner_name,
             'ai_message': texts['ai_message'],
         },
         's': snapshot,
@@ -334,6 +348,13 @@ def build_context(report, snapshot, texts, risks, charts, flows):
 # ---------------------------------------------------------------------------
 # Status payload
 # ---------------------------------------------------------------------------
+
+def detailed_copy_fields(report):
+    """Link and length of the detailed copy; None/0 when the report has none."""
+    pages = report.detailed_page_count
+    return {'detailed_download_url': f'/api/reports/{report.id}/download/?copy=detailed' if pages else None,
+            'detailed_page_count': pages}
+
 
 def status_payload(report):
     done = set(report.completed_stages or [])
@@ -366,5 +387,5 @@ def status_payload(report):
         payload['error'] = report.error_message
     if report.status == Report.SUCCEEDED:
         payload.update({'download_url': f'/api/reports/{report.id}/download/', 'page_count': report.page_count,
-                        'size_bytes': report.pdf_size, 'ai_used': report.ai_used})
+                        'size_bytes': report.pdf_size, 'ai_used': report.ai_used, **detailed_copy_fields(report)})
     return payload

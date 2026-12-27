@@ -16,6 +16,8 @@ class Report(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner_id = models.CharField(max_length=64, db_index=True)
+    # Name of the user who generated the report, as it was at that moment ('' if unknown).
+    owner_name = models.CharField(max_length=80, blank=True, default='')
     source = models.CharField(max_length=16, default='dashboard')
     status = models.CharField(max_length=12, choices=STATUS_CHOICES, default=QUEUED, db_index=True)
     stage = models.CharField(max_length=32, blank=True, default='')
@@ -42,6 +44,9 @@ class Report(models.Model):
     pdf = models.BinaryField(null=True, blank=True)
     pdf_size = models.PositiveIntegerField(default=0)
     page_count = models.PositiveIntegerField(default=0)
+    # Favorites reports only: the comparison plus the complete report of every place.
+    detailed_pdf = models.BinaryField(null=True, blank=True)
+    detailed_page_count = models.PositiveIntegerField(default=0)
     ai_used = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)

@@ -163,3 +163,33 @@ test('empty state and sign-in gate', async () => {
     assert.equal(gated.w.document.getElementById('fav-gate').classList.contains('d-none'), false);
     assert.equal(gated.calls.length, 0, 'no favorites request without a session');
 });
+
+test('one click downloads the comparison report and its detailed copy', async () => {
+    const { w, calls, toasts } = setup();
+    await tick(80);
+    const saved = [];
+    const base = w.fetch;
+    const detailed = '/api/reports/r1/download/?copy=detailed';
+    const done = { success: true, id: 'r1', report_id: 'r1', status: 'succeeded', kind: 'favorites', has_pdf: true, location_name: 'Favorites comparison',
+        page_count: 6, detailed_page_count: 60, detailed_download_url: detailed };
+    w.fetch = async (url, opts = {}) => {
+        if (url.startsWith('/api/reports/r1/download/')) {
+            calls.push({ url, opts });
+            return { ok: true, status: 200, blob: async () => ({}),
+                headers: { get: () => `attachment; filename="${url === detailed ? 'b-detailed' : 'b'}.pdf"` } };
+        }
+        if (url === '/api/favorites/report/') return { ok: true, status: 202, json: async () => done };
+        if (url === '/api/reports/') return { ok: true, status: 200, json: async () => ({ success: true, reports: [done] }) };
+        return base(url, opts);
+    };
+    w.URL.createObjectURL = () => 'blob:x';
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function () { saved.push(this.download); };
+    w.document.getElementById('btn-download-favs-report').click();
+    await tick(100);
+    assert.deepEqual(saved, ['b.pdf', 'b-detailed.pdf']);
+    assert.match(toasts.at(-1), /detailed copy \(60 pages\)/);
+    w.document.querySelector('#reports-list [data-copy="detailed"]').click();
+    await tick();
+    assert.equal(calls.at(-1).url, detailed);
+});

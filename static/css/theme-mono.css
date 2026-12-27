@@ -257,6 +257,15 @@ body.theme-mono :is(.btn, button, a, input, select, textarea, summary, [tabindex
 body.theme-mono :is(.btn i, .tile-action i, .recs-refresh i, .hero-cta i) { color: inherit !important; }
 body.theme-mono :is(.fav-remove, .item-danger, .danger-zone .btn) { color: var(--danger-on-light) !important; }   /* destructive */
 
+/* Close buttons on theme surfaces: ink on paper, inverted on hover. They were coloured for the old
+   dark panels, which left the assistant's white × on a white header. */
+body.theme-mono :is(.chatbot-close-btn, .btn-close-panel, #form-modal .close) {
+    background: transparent !important; color: var(--color-1) !important; border: 0 !important; border-radius: var(--radius-md) !important; transition: none !important;
+}
+body.theme-mono :is(.chatbot-close-btn, .btn-close-panel, #form-modal .close):is(:hover, :active) { background: var(--color-1) !important; color: var(--color-2) !important; }
+body.theme-mono .btn-close-panel { flex: none !important; width: 32px !important; height: 32px !important; }
+body.theme-mono .btn-close-panel i { color: inherit !important; }
+
 /* ------------------------------------------------------------------- forms ---- */
 body.theme-mono :is(.form-control, .form-select, .field-input, .biz-input, .biz-select, .recs-select, .syn-select, .chatbot-input, input[type="search"]) {
     background-color: var(--color-2) !important; color: var(--color-1) !important;
@@ -267,6 +276,26 @@ body.theme-mono :is(.btn, button, input, select, textarea, .form-control, .form-
 body.theme-mono .form-select option { background: var(--color-2) !important; color: var(--color-1) !important; }
 body.theme-mono input[type="checkbox"] { accent-color: var(--color-1) !important; border-radius: var(--radius-sm) !important; }
 body.theme-mono :is(label, .form-label) { color: var(--on-light-2) !important; }
+/* Startup form (dashboard panel and pop-up): all text around the fields in full ink. The heading kept
+   its white from the old green header bar; placeholders stay lighter so they don't look like values. */
+body.theme-mono :is(.dashboard-form-panel, #form-modal) :is(h2, p, label, label i, small, small i) { color: var(--color-1) !important; }
+
+/* Phones: the desktop paddings stacked up to 80px a side, which cut off the startup form's heading and
+   Reset button and the Popular Places close button. Buttons also get a comfortable tap height. */
+@media (max-width: 576px) {
+    body.theme-mono .dashboard-analytics-section { padding: var(--space-5) var(--space-4) var(--space-9) !important; }
+    body.theme-mono .dashboard-startup-form-section { padding: 0 !important; margin: 0 auto !important; }
+    body.theme-mono .dashboard-form-panel :is(.panel-header, .panel-content) { padding: var(--space-5) !important; }
+    body.theme-mono .dashboard-form-panel .panel-header > div { flex-wrap: wrap !important; gap: var(--space-4) !important; }
+    body.theme-mono .dashboard-form-panel .panel-header h2 { margin: 0 !important; }
+    body.theme-mono #dashboard-business-form .d-flex { flex-wrap: wrap !important; }
+    body.theme-mono #dashboard-business-form .d-flex .btn { flex: 1 1 auto !important; }
+    body.theme-mono .popular-matrix-panel .panel-header { padding: var(--space-5) !important; }
+    body.theme-mono :is(#btn-download-favs-report, .download-report-btn, #dashboard-business-form .d-flex .btn) { min-height: 44px !important; }
+    body.theme-mono :is(.chatbot-close-btn, .btn-close-panel, #form-modal .close, .auth-gate-close, .report-progress-close, .chatbot-toggle-btn) {
+        width: 40px !important; height: 40px !important;
+    }
+}
 
 /* ------------------------------------------------------------------ alerts ---- */
 body.theme-mono :is(.alert-success, .alert-info, .alert-warning, .alert-light) { border-color: var(--color-1) !important; }

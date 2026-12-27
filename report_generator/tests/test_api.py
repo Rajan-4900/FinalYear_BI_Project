@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
-from report_generator.auth import AuthError, verify_supabase_token
+from report_generator.auth import AuthError, display_username, username_for_token, verify_supabase_token
 from report_generator.models import Report
 from report_generator.pdf_generator import extract_text
 
@@ -158,6 +158,31 @@ class ReportAPITests(TestCase):
             self.assertEqual(ctx.exception.status, 401)
 
     # --- abuse prevention and retention ------------------------------
+    # --- username in the report reference -------------------------------
+    def test_username_is_printed_with_the_reference(self):
+        with signed_in(username='Asha <b>Rao</b>'), fake_overpass():
+            resp = self.client.post(GENERATE, json.dumps(request_body()), content_type='application/json', **auth_header())
+        report = Report.objects.get(id=resp.json()['report_id'])
+        self.assertEqual((report.status, report.owner_name), (Report.SUCCEEDED, 'Asha <b>Rao</b>'))
+        text = ' '.join(extract_text(bytes(report.pdf)).split())
+        self.assertEqual(text.count('Asha <b>Rao</b>'), 2)  # cover and report details, as plain text
+
+    def test_report_is_generated_without_a_username(self):
+        report = Report.objects.get(id=self.post(request_body()).json()['report_id'])
+        self.assertEqual((report.status, report.owner_name), (Report.SUCCEEDED, ''))
+        self.assertIn('Not available', extract_text(bytes(report.pdf)))
+
+    def test_username_comes_from_the_verified_user(self):
+        user = {'id': 'abcd1234-ef56-7890', 'email': 'asha@example.com', 'user_metadata': {'full_name': ' Asha\n Rao '}}
+        with patch('report_generator.auth.requests.get') as get:
+            get.return_value.status_code = 200
+            get.return_value.json.return_value = user
+            verify_supabase_token('n' * 40)
+        self.assertEqual(username_for_token('n' * 40), 'Asha Rao')
+        self.assertEqual(username_for_token('never-seen' * 4), '')
+        self.assertEqual(display_username({**user, 'user_metadata': None}), 'asha')
+        self.assertEqual(display_username({'id': 'x', 'email': None, 'user_metadata': {'full_name': 5}}), '')
+
     def test_duplicate_request_returns_existing_job(self):
         running = Report.objects.create(owner_id='user-aaaaaaaa-1111', location_name=NAME, latitude=LAT, longitude=LON,
                                         radius_m=2000, status=Report.RUNNING, expires_at=timezone.now() + timedelta(hours=1))

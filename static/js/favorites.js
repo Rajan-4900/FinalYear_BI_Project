@@ -312,7 +312,8 @@
             ${r.kind === 'favorites' ? '<p class="fav-addr"><i class="fas fa-layer-group me-1"></i>Saved places comparison</p>' : ''}
             <p class="fav-addr"><i class="fas fa-clock me-1 opacity-75"></i>${esc(dateStr)}</p>
             <div class="fav-actions mt-auto pt-2">
-                ${isReady ? `<button type="button" class="btn btn-primary-blue btn-sm w-100 download-report-btn" data-id="${r.id}"><i class="fas fa-download me-1"></i>Download PDF</button>` : `<span class="text-muted small">${esc(r.status)}</span>`}
+                ${isReady ? `<button type="button" class="btn btn-primary-blue btn-sm w-100 download-report-btn" data-id="${r.id}"><i class="fas fa-download me-1"></i>Download PDF</button>${r.detailed_download_url ? `
+                <button type="button" class="btn btn-outline-info btn-sm w-100 download-report-btn" data-id="${r.id}" data-copy="detailed" title="The comparison plus the complete report of every place"><i class="fas fa-file-lines me-1"></i>Detailed Copy (${r.detailed_page_count} pages)</button>` : ''}` : `<span class="text-muted small">${esc(r.status)}</span>`}
             </div>
         </article>`;
     }
@@ -333,11 +334,11 @@
         }
     }
 
-    async function downloadReportPdf(reportId) {
+    async function downloadReportPdf(reportId, copy) {
         const session = window.SupabaseAuth ? await window.SupabaseAuth.getSession() : null;
         if (!session) { toast('Please sign in to download reports', 'error'); return; }
         try {
-            const res = await fetch(`/api/reports/${reportId}/download/`, {
+            const res = await fetch(`/api/reports/${reportId}/download/${copy ? `?copy=${copy}` : ''}`, {
                 headers: { 'Authorization': 'Bearer ' + session.access_token }
             });
             if (!res.ok) {
@@ -394,7 +395,12 @@
                 status = await api(`/api/reports/${job.report_id}/status/`);
             }
             await downloadReportPdf(job.report_id);
-            toast(`Report ready (${status.page_count} pages). It is also saved under Generated Business Reports.`, 'success');
+            if (status.detailed_download_url) {
+                await downloadReportPdf(job.report_id, 'detailed');
+                toast(`Report (${status.page_count} pages) and detailed copy (${status.detailed_page_count} pages) ready. Both are also saved under Generated Business Reports.`, 'success');
+            } else {
+                toast(`Report ready (${status.page_count} pages), but the detailed copy could not be created. The report is also saved under Generated Business Reports.`, 'warning');
+            }
             renderReports();
         } catch (err) {
             toast(err.message || 'Export failed', 'error');
@@ -454,7 +460,7 @@
         }
         const repBtn = e.target.closest('.download-report-btn');
         if (repBtn) {
-            downloadReportPdf(repBtn.dataset.id);
+            downloadReportPdf(repBtn.dataset.id, repBtn.dataset.copy);
             return;
         }
         const favRepBtn = e.target.closest('#btn-download-favs-report');

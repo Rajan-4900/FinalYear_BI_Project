@@ -17,11 +17,14 @@ from django.conf import settings
 from django.core.cache import cache
 from django.http import JsonResponse
 
+from .validators import clean_text
+
 logger = logging.getLogger(__name__)
 
 _TIMEOUT = 6
 _CACHE_SECONDS = 60
 _USER_ID_RE = re.compile(r'^[A-Za-z0-9-]{8,64}$')
+USERNAME_MAX = 80
 
 
 class AuthError(Exception):
@@ -30,9 +33,36 @@ class AuthError(Exception):
         self.status = status
 
 
+def _cache_key(prefix, token):
+    return prefix + hashlib.sha256(token.encode()).hexdigest()
+
+
+def display_username(user):
+    """
+    Name shown for a Supabase user, chosen the same way as the navbar (static/js/supabase-auth.js):
+    profile full name, then name, then the part of the email before the @. '' if there is none.
+    """
+    if not isinstance(user, dict):
+        return ''
+    meta = user.get('user_metadata')
+    meta = meta if isinstance(meta, dict) else {}
+    email = user.get('email')
+    for value in (meta.get('full_name'), meta.get('name'), email.split('@')[0] if isinstance(email, str) else ''):
+        if isinstance(value, str):
+            name = ' '.join(clean_text(value, USERNAME_MAX).split())
+            if name:
+                return name
+    return ''
+
+
+def username_for_token(token):
+    """Name of the user behind an already verified token ('' if unknown). Never raises or calls Supabase."""
+    return cache.get(_cache_key('report_auth_name_', token)) or ''
+
+
 def verify_supabase_token(token):
     """Return the Supabase user id for `token`, or raise AuthError."""
-    cache_key = 'report_auth_' + hashlib.sha256(token.encode()).hexdigest()
+    cache_key = _cache_key('report_auth_', token)
     cached = cache.get(cache_key)
     if cached:
         return cached
@@ -50,17 +80,21 @@ def verify_supabase_token(token):
     if resp.status_code >= 400:
         raise AuthError(503, 'Authentication service unavailable. Please try again.')
     try:
-        user_id = str(resp.json().get('id') or '')
+        user = resp.json()
+        user_id = str(user.get('id') or '')
     except ValueError:
-        user_id = ''
+        user, user_id = {}, ''
     if not _USER_ID_RE.match(user_id):
         raise AuthError(401, 'Invalid or expired session. Please sign in again.')
+    # Kept longer than the id, so the name is always there while the cached id is accepted.
+    cache.set(_cache_key('report_auth_name_', token), display_username(user), _CACHE_SECONDS * 2)
     cache.set(cache_key, user_id, _CACHE_SECONDS)
     return user_id
 
 
 def supabase_user_required(view):
-    """Decorator: 401 unless the Bearer token verifies. Sets request.report_owner_id.
+    """Decorator: 401 unless the Bearer token verifies. Sets request.report_owner_id
+    and request.report_owner_name.
 
     Unlike favorites.auth.bearer_token_required this does *not* mark the view
     CSRF-exempt: the dashboard sends X-CSRFToken as well, so both checks apply.
@@ -75,6 +109,7 @@ def supabase_user_required(view):
             request.report_owner_id = verify_supabase_token(token)
         except AuthError as exc:
             return JsonResponse({'success': False, 'error': str(exc)}, status=exc.status)
+        request.report_owner_name = username_for_token(token)
         return view(request, *args, **kwargs)
 
     return wrapper

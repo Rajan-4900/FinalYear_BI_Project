@@ -123,8 +123,9 @@ def _fallback(stage, snapshot, risks):
     return content.summary_text(snapshot, risks)
 
 
-def write_report_text(snapshot, risks):
+def write_report_text(snapshot, risks, use_ai=True):
     """
+    use_ai=False writes every section from the templates without calling Gemini.
     Returns {'stages': {stage: {'data', 'source': 'ai'|'template', 'note'}},
              'ai_status': 'used'|'partial'|'unavailable', 'ai_message': str}.
     """
@@ -135,6 +136,8 @@ def write_report_text(snapshot, risks):
 
     def attempt(stage):
         try:
+            if not use_ai:
+                raise AIUnavailable('Favorites reports use template text for every place.')
             return stage, _run_stage(stage, evidence, evidence_numbers, candidate_names), ''
         except AIUnavailable as exc:
             return stage, None, str(exc)

@@ -131,7 +131,7 @@ All endpoints require `Authorization: Bearer <Supabase access token>`. The token
 |---|---|---|
 | POST | `/api/reports/generate/` | Start a report. Also needs `X-CSRFToken`. Returns **202** with `report_id` and stages. **400** invalid input (`no_location`, `invalid_radius`, `invalid_image`, …), **401** not signed in, **403** CSRF failure, **409** `heatmap_mismatch` or `busy` (with the running `report_id`), **413** screenshot too large, **429** rate limit / service busy. |
 | GET | `/api/reports/<uuid>/status/` | `status` (`queued`/`running`/`succeeded`/`failed`), `stages` (`done`/`active`/`pending`/`failed`/`skipped`), `error`, `download_url`, `page_count`. |
-| GET | `/api/reports/<uuid>/download/` | `application/pdf` attachment, `Cache-Control: no-store`. **409** if not ready. |
+| GET | `/api/reports/<uuid>/download/` | `application/pdf` attachment, `Cache-Control: no-store`. **409** if not ready. For favorites reports, `?copy=detailed` returns the detailed copy (the comparison plus the complete report of every place). |
 
 Request body for `generate`:
 

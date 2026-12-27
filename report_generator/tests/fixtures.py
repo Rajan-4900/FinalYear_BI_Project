@@ -76,8 +76,9 @@ def fake_overpass(elements=None, error=None):
 
 
 @contextmanager
-def signed_in(user_id='user-aaaaaaaa-1111'):
-    with patch('report_generator.auth.verify_supabase_token', return_value=user_id):
+def signed_in(user_id='user-aaaaaaaa-1111', username=''):
+    with patch('report_generator.auth.verify_supabase_token', return_value=user_id), \
+            patch('report_generator.auth.username_for_token', return_value=username):
         yield
 
 
