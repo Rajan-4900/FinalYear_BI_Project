@@ -624,6 +624,28 @@ def analyze_crowd_intensity(request):
     return JsonResponse(_crowd_payload(lat, lon, loc_name, result))
 
 
+@csrf_exempt
+@require_http_methods(['POST'])
+def nearby_places_api(request):
+    """Nearest named places of one kind (nearby.KINDS) within 5 km, from the shared cached area fetch."""
+    from .nearby import KINDS, nearby_places
+    try:
+        data = json.loads(request.body or '{}')
+        lat, lon = _parse_lat_lon(data)
+    except json.JSONDecodeError:
+        return JsonResponse({'success': False, 'error': 'Invalid JSON'}, status=400)
+    except ValueError as exc:
+        return JsonResponse({'success': False, 'error': str(exc)}, status=400)
+    kind = data.get('category')
+    if not isinstance(kind, str) or kind not in KINDS:
+        return JsonResponse({'success': False, 'error': 'Unknown category'}, status=400)
+    elements, unavailable = _area_elements(lat, lon, HEATMAP_RADIUS_M)
+    if unavailable is not None:
+        return unavailable
+    places, total = nearby_places(elements, lat, lon, kind, HEATMAP_RADIUS_M)
+    return JsonResponse({'success': True, 'places': places, 'total': total})
+
+
 def _area_elements(lat, lon, radius_m):
     """
     Features within `radius_m` (<= 5 km) of the point, taken from the shared

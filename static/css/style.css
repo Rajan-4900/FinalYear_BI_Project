@@ -7007,3 +7007,11 @@ body.cinematic-mode .explore-mode-btn {
     .syn-select-wrap { min-width: 0; width: 100%; }
 }
 .recs-grid > .syn-compare-row { grid-column: 1 / -1; width: 100%; max-width: none; }
+
+/* Clickable places in chat replies (static/js/chat-map.js) */
+.chat-place-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.chat-place { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 8px 10px; text-align: left; cursor: pointer;
+    background: transparent; color: inherit; border: 1px solid rgba(128, 128, 128, 0.45); border-radius: 8px; font: inherit; }
+.chat-place strong { font-size: 0.88rem; overflow-wrap: anywhere; }
+.chat-place span { font-size: 0.75rem; opacity: 0.75; overflow-wrap: anywhere; }
+.chat-place:hover, .chat-place:focus-visible { border-color: currentColor; }

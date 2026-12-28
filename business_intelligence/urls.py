@@ -10,6 +10,7 @@ urlpatterns = [
     path('check-feasibility/', views.check_feasibility, name='check_feasibility'),
     path('business-recommendations/', views.business_recommendations, name='business_recommendations'),
     path('api/analyze-location/', views.analyze_location, name='analyze_location'),
+    path('api/nearby-places/', views.nearby_places_api, name='nearby_places'),
     path('api/generate-best-locations/', views.generate_best_locations, name='generate_best_locations'),
     path('api/business-types/', views.get_business_types, name='get_business_types'),
     path('api/find-matching-locations/', views.find_matching_locations, name='find_matching_locations'),

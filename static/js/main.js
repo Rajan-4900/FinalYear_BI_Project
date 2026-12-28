@@ -2420,6 +2420,7 @@ function connectChatbot() {
 
         addChatMessage(message, 'bot', actions);
         runAutoChatActions(actions);
+        if (window.ChatMap) window.ChatMap.afterReply(data);
         // The bot acts through structured_actions buttons only. Its text is never run as a
         // command: replies quote examples ("is a cafe feasible in Koramangala?", "find my location").
     };
@@ -3205,6 +3206,10 @@ function handleChatCommand(message) {
         return { handled: false };
     }
 
+    // Places and map controls, with results in the chat (static/js/chat-map.js).
+    const mapReply = window.ChatMap && window.ChatMap.handle(trimmed);
+    if (mapReply) return mapReply;
+
     // "help" / "what can you do" go to the server, whose help lists every feature of the site.
 
     // Exact page commands ("show analytics", "go to favorites", "open synergy") navigate;
@@ -3277,7 +3282,9 @@ function handleChatCommand(message) {
         };
     }
 
-    // Search location
+    // Search location ("find X", "show X"), once nothing more specific matched
+    const mapSearch = window.ChatMap && window.ChatMap.handle(trimmed, true);
+    if (mapSearch) return mapSearch;
     let query = null;
     const searchForMatch = trimmed.match(/\bsearch\s+(?:for\s+)?(.+)/i);
     const findMatch = trimmed.match(/\bfind\s+(.+)/i);
@@ -3290,7 +3297,7 @@ function handleChatCommand(message) {
     else if (showMatch && showMatch[1].trim()) query = showMatch[1].trim();
     else if (goToMatch && goToMatch[1].trim()) query = goToMatch[1].trim();
 
-    if (query && !/\bpopular\s+places\b/i.test(query)) {
+    if (!window.ChatMap && query && !/\bpopular\s+places\b/i.test(query)) {
         const how = runOnDashboardMap(trimmed, () => {
             const searchInput = document.getElementById('location-search');
             const searchBtn = document.getElementById('search-btn');
@@ -3528,6 +3535,7 @@ function sendChatMessage() {
             if (data.success && data.message) {
                 addChatMessage(data.message, 'bot', data.structured_actions);
                 runAutoChatActions(data.structured_actions);
+                if (window.ChatMap) window.ChatMap.afterReply(data);
             } else {
                 addChatMessage('Sorry, I could not respond right now. Please try again.', 'bot');
             }
@@ -3586,7 +3594,7 @@ function initGlobalFloatingUI() {
 
         // Add welcome message
         setTimeout(() => {
-            addChatMessage("👋 **Hello! I'm your AI Business Intelligence Assistant.**\n\nI can answer questions about any feature on this platform, analyze business feasibility, or instantly take you to any page.\n\n*Try asking:*\n• *\"Take me to the map\"* or *\"Search for HSR Layout\"*\n• *\"Is a cafe feasible in Koramangala?\"*\n• *\"What is synergy?\"* or *\"Show recommendations\"*\n• *\"Generate a report\"* or *\"Start the tour\"*", 'bot', [
+            addChatMessage("👋 **Hello! I'm your AI Business Intelligence Assistant.**\n\nI can answer questions about any feature on this platform, analyze business feasibility, or instantly take you to any page.\n\n*Try asking:*\n• *\"Search for HSR Layout\"* or *\"Popular places in Indiranagar\"*\n• *\"Find cafes near me\"*, *\"Zoom in\"* or *\"Recenter\"*\n• *\"Is a cafe feasible in Koramangala?\"*\n• *\"What is synergy?\"* or *\"Show recommendations\"*\n• *\"Generate a report\"* or *\"Start the tour\"*", 'bot', [
                 { intent: 'navigate_feature', featureKey: 'map', label: '🗺️ Open Map' },
                 { intent: 'navigate_feature', featureKey: 'analytics', label: '📊 Analytics' },
                 { intent: 'navigate_feature', featureKey: 'favorites', label: '❤️ Favorites' },

@@ -25,7 +25,7 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4.1">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4.2">
     <link rel="stylesheet" href="{% static 'css/onboarding.css' %}?v=1.4">
     <!-- Monochrome theme (every page, including sign-in) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,7 +130,8 @@
     {% block extra_js %}{% endblock %}
     <!-- Custom JS (after extra_js so Leaflet loads first on map pages) -->
     <script src="{% static 'js/synergy.js' %}?v=1.2"></script>
-    <script src="{% static 'js/main.js' %}?v=5.5"></script>
+    <script src="{% static 'js/main.js' %}?v=5.6"></script>
+    <script src="{% static 'js/chat-map.js' %}?v=1.0"></script>
     <script src="{% static 'js/report-generator.js' %}?v=2.5"></script>
     <script src="{% static 'js/onboarding.js' %}?v=1.2"></script>
     <script src="{% static 'js/animations.js' %}?v=1.3"></script>
@@ -272,7 +273,7 @@
             <!-- Live Search Preview Popup (Appears right above input when searching features) -->
             <div id="chatbot-search-preview" class="chatbot-search-preview d-none"></div>
             <div class="chatbot-input-container">
-                <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Search features or ask (e.g. map, analytics, reports)...">
+                <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Try: cafes near Indiranagar">
                 <button type="button" id="chatbot-send" class="chatbot-send-btn">
                     <i class="fas fa-paper-plane me-1"></i> Send
                 </button>

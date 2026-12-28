@@ -347,7 +347,7 @@ def search_location(request):
                 "viewbox": "68,37.5,97.5,6.5",
                 "bounded": 1,
             }
-            response = requests.get(url, headers=headers, params=params)
+            response = requests.get(url, headers=headers, params=params, timeout=10)
             results = response.json()
             return JsonResponse({'success': True, 'results': results})
         except Exception as e:

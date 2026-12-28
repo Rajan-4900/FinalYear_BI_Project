@@ -369,7 +369,9 @@ def process_user_query(
 • **Chat & brainstorm**: Ask me questions like a friend about business ideas and locations
 • **Check Feasibility**: Ask *"Is a cafe feasible in Koramangala?"*
 • **Analyze Footfall**: Ask *"Show crowd density in Indiranagar"*
-• **Map commands**: *"Find my location"*, *"Search for HSR Layout"*, *"Popular places"*
+• **Search the map**: *"Search for HSR Layout"* or *"Where is MG Road?"*
+• **Discover places**: *"Popular places in Indiranagar"*, *"Find cafes near me"*, *"Hospitals near Whitefield"*
+• **Control the map**: *"Zoom in"*, *"Recenter"*, *"Clear pins"*, *"Find my location"*
 • **Projected revenue 3D graph**: Live, daily, weekly and monthly revenue by business category
 • **Business Recommendations**: Top 5 businesses for the area you analysed
 • **Synergy analysis**: How nearby businesses lift your revenue, with a score out of 100
