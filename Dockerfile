@@ -28,5 +28,8 @@ RUN python manage.py collectstatic --noinput
 EXPOSE 8000
 
 # Apply migrations (the SQLite file is not in the image; this also creates the report table),
-# then start Daphne (ASGI server) – shell form so $PORT is expanded at runtime
-CMD python manage.py migrate --noinput && daphne -b 0.0.0.0 -p ${PORT:-8000} crowd_heatmap_project.asgi:application
+# create the admin account, then start Daphne (ASGI server) – shell form so $PORT is expanded at
+# runtime. If the database is unreachable the site still starts; only database features fail.
+CMD (python manage.py migrate --noinput && python manage.py ensure_admin) \
+    || echo "WARNING: database or admin setup failed, see the error above"; \
+    exec daphne -b 0.0.0.0 -p ${PORT:-8000} crowd_heatmap_project.asgi:application

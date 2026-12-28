@@ -145,8 +145,12 @@ from django.contrib import messages
 import json
 import math
 import requests
+import logging
+from django.db import DatabaseError
 from .forms import ContactForm
 from .models import ContactMessage
+
+logger = logging.getLogger(__name__)
 from .consumers import get_bot_response
 from . import utils
 
@@ -238,7 +242,13 @@ def contact_us(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
-            form.save()
+            try:
+                if not form.cleaned_data['leave_blank']:
+                    form.save()
+            except DatabaseError:
+                logger.exception('Contact message could not be saved')
+                messages.error(request, 'Your message could not be sent right now. Please try again in a few minutes.')
+                return render(request, 'heatmap_app/contact.html', {'form': form}, status=503)
             messages.success(request, 'Your message has been sent successfully!')
             return redirect('contact_us')
         else:

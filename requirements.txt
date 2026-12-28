@@ -6,6 +6,10 @@
 django>=5.2,<6.1
 python-dotenv>=1.0.0
 
+# Database: Supabase Postgres when DATABASE_URL is set
+dj-database-url>=2.2
+psycopg[binary]>=3.2
+
 # Asynchronous, WebSockets & ASGI Server
 channels>=4.0.0,<4.2.0
 daphne>=4.0.0,<4.2.0

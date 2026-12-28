@@ -103,3 +103,18 @@ The sign-in page never loads these fonts.
 
 Saved locations use the existing `favorite_places` table and its RLS policies
 (`supabase/favorites.sql`). No new table, column or policy was added, and no Supabase data was changed.
+
+## 9. Contact messages in the admin panel (Render + Supabase)
+
+1. Supabase dashboard → your project → **Connect** → **Session pooler** → copy the URI. Replace
+   `[YOUR-PASSWORD]` with the database password (**Database → Settings** can reset it). If the
+   password contains characters such as `@ # / : %`, URL-encode them or use letters and digits only.
+2. Render → your service → **Environment** → add:
+   * `DATABASE_URL`: the URI from step 1
+   * `ADMIN_EMAIL`: the admin's e-mail
+   * `ADMIN_PASSWORD`: a strong password (at least 8 characters, not only digits)
+3. Save and deploy. The log should say `Admin account ready.`
+4. Open `/admin/`, type the admin e-mail in **Username**, sign in, and open **Contact messages**.
+
+To change the admin password, change `ADMIN_PASSWORD` in Render and redeploy. Changing `ADMIN_EMAIL`
+adds a second admin; delete the old one under **Users**. Never put these values in the repository.

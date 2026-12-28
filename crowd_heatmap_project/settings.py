@@ -11,8 +11,11 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
+
+from .database import database_config
 
 # Load environment variables from .env file
 load_dotenv()
@@ -121,12 +124,11 @@ SITE_URL = os.environ.get('SITE_URL', '').strip().rstrip('/')
 WSGI_APPLICATION = 'crowd_heatmap_project.wsgi.application'
 
 
-# Database — lightweight local SQLite for app models (no Postgres/Supabase required)
+# Database: Supabase Postgres when DATABASE_URL is set (needed on Render, whose disk is
+# wiped on every restart), else local SQLite. Tests always use SQLite.
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': database_config(os.environ.get('DATABASE_URL'), BASE_DIR,
+                               testing=len(sys.argv) > 1 and sys.argv[1] == 'test'),
 }
 
 
@@ -187,7 +189,6 @@ CHANNEL_LAYERS = {
 # 'overpass' keeps OpenStreetMap area data across restarts (fresh 6 h, served
 # as a labelled cached copy for up to 7 days when Overpass is down). Tests use
 # memory caches so they never read data cached by the dev server.
-import sys  # noqa: E402
 _TESTING = len(sys.argv) > 1 and sys.argv[1] == 'test'
 # Revenue estimate: look up each area's state/district/city with one cached Nominatim reverse
 # geocode (state spending, city population). Off in tests, which must not use the network.

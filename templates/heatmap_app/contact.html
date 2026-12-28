@@ -69,7 +69,8 @@
 
         <form method="post">
             {% csrf_token %}
-            {% for field in form %}
+            <div style="position:absolute;left:-9999px" aria-hidden="true">{{ form.leave_blank }}</div>
+            {% for field in form %}{% if field.name != 'leave_blank' %}
             <div class="mb-3">
                 <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
                 {{ field }}
@@ -79,7 +80,7 @@
                 </div>
                 {% endif %}
             </div>
-            {% endfor %}
+            {% endif %}{% endfor %}
 
             <button type="submit" class="submit-btn-contact">
                 <i class="fas fa-paper-plane me-2"></i>Send Message

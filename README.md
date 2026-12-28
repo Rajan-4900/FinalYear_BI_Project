@@ -367,7 +367,7 @@ places' map data (two at a time) while the current one is analysed.
 | 🧠 Models | Scikit-Learn decision tree (business type), public-data revenue estimate (Census 2011, HCES 2023-24, Huff share), Extended Huff location score |
 | 🤖 AI (optional) | Google Gemini (assistant and report text), xAI Grok (risk review) |
 | 🔐 Supabase | Auth, plus Postgres with row-level security for profiles, favorites, history and activity logs |
-| 🗄️ Django database | SQLite (startup inquiries, contact messages, generated PDF reports) |
+| 🗄️ Django database | Supabase Postgres when `DATABASE_URL` is set, else local SQLite (startup inquiries, contact messages, generated PDF reports) |
 | 📄 PDF | ReportLab (pure Python), optional WeasyPrint engine, Matplotlib charts |
 | 📦 Static files | WhiteNoise |
 | 🧪 Tests | Django test runner, Node's built-in test runner with jsdom |
@@ -497,6 +497,8 @@ Copy `.env.example` to `.env`. Every setting is optional for local development.
 | `REPORT_RETENTION_HOURS` | `24` | How long generated PDFs are kept |
 | `REPORT_MAX_PER_HOUR` | `10` | Reports per user per hour |
 | `REPORT_MAX_CONCURRENT` | `2` | Reports generated at once |
+| `DATABASE_URL` | empty (SQLite) | Supabase session pooler URI; needed on Render to keep contact messages |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | empty | `/admin/` account, created or updated on every deploy |
 | `REPORT_AI_ENABLED` | `True` | Use Gemini for report text (location-based template text otherwise) |
 | `REPORT_AI_TIMEOUT` | `25` | Seconds per Gemini report stage |
 | `REPORT_SCREENSHOT_MAX_BYTES` | `2097152` | Largest heatmap screenshot a report accepts (2 MB) |
@@ -505,7 +507,8 @@ Copy `.env.example` to `.env`. Every setting is optional for local development.
 
 > [!TIP]
 > Accounts, profiles, favorites, history and activity logs live in **Supabase**. Django's own
-> tables (startup inquiries, contact messages, generated reports) are in **SQLite** (`db.sqlite3`).
+> tables (startup inquiries, contact messages, generated reports) are in the database set by
+> `DATABASE_URL` (Supabase Postgres, schema `django`), or in local **SQLite** (`db.sqlite3`) when it is empty.
 
 ---
 
