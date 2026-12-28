@@ -546,6 +546,7 @@ async function searchLocation(query) {
                 const lon = parseFloat(firstResult.lon);
                 const name = (firstResult.display_name || query).split(',').slice(0, 2).join(',').trim();
                 showLocationError('');
+                if (firstResult.approximate) showHeatmapToast(`No exact match for "${query}". Showing the closest: ${name}.`, 'info');
                 await selectSearchResult(lat, lon, name);
                 return { success: true, lat, lon };
             }

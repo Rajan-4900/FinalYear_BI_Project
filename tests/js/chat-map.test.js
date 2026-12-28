@@ -187,3 +187,15 @@ test('the map tells an open chat about a new area once, and AI answers offer the
     assert.deepEqual(log.selected[0], [12.96, 77.75, 'Whitefield']);
     w.ChatMap.afterReply({ message: 'hi' });
 });
+
+test('a misspelled place shows the closest matches and says so', async () => {
+    const near = [
+        { lat: '13.0238', lon: '77.5508', display_name: 'Yesvantpur Junction, near Bengaluru, railway station, India', approximate: true },
+        { lat: '13.0222', lon: '77.5531', display_name: 'Yeswanthpur, near Bengaluru, suburb, India', approximate: true }];
+    const { log, say, bot, cards } = setup({ selected: [12.97, 77.59, 'Bengaluru'], replies: { '/search-location/': { success: true, results: near } } });
+    await say('search for yashwanthpur railway station');
+    assert.deepEqual(log.calls.find(([u]) => u === '/search-location/')[1], { query: 'yashwanthpur railway station', near: { lat: 12.97, lon: 77.59 } });
+    assert.match(bot(), /couldn't find that exact spelling of "yashwanthpur railway station"\. Closest matches: Yesvantpur Junction/);
+    assert.equal(cards().length, 2);
+    assert.deepEqual(log.selected[0].slice(0, 2), [13.0238, 77.5508]);
+});

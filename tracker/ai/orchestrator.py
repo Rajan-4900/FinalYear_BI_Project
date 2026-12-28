@@ -128,39 +128,14 @@ def _feature_answer(query: str) -> Optional[Dict[str, Any]]:
 
 
 def _geocode_place(place_name: str) -> Optional[Dict[str, Any]]:
-    """Geocode a place name in India using Nominatim with caching."""
-    if not place_name:
-        return None
-        
-    cache_key = f"geocode_{place_name.lower().replace(' ', '_')}"
-    cached = cache.get(cache_key)
-    if cached:
-        return cached
-        
+    """Best match for a place name in India (exact, else by sound), or None."""
+    from tracker.geocoding import search_places
     try:
-        url = "https://nominatim.openstreetmap.org/search"
-        headers = {'User-Agent': 'CrowdHeatmapApp/1.0 (Django Business Intelligence Platform)'}
-        query_str = place_name if (',' in place_name or 'india' in place_name.lower()) else f"{place_name}, India"
-        params = {
-            "q": query_str,
-            "format": "json",
-            "limit": 1,
-            "countrycodes": "in"
-        }
-        resp = requests.get(url, headers=headers, params=params, timeout=8)
-        if resp.status_code == 200:
-            data = resp.json()
-            if data and len(data) > 0:
-                result = {
-                    "name": data[0].get("display_name", place_name),
-                    "lat": float(data[0]["lat"]),
-                    "lon": float(data[0]["lon"])
-                }
-                cache.set(cache_key, result, timeout=86400) # Cache for 24 hours
-                return result
+        found = search_places(place_name, limit=1) if place_name else []
+        if found:
+            return {"name": found[0]["display_name"], "lat": float(found[0]["lat"]), "lon": float(found[0]["lon"])}
     except Exception as e:
         logger.warning(f"Geocoding error for {place_name}: {e}")
-        
     return None
 
 

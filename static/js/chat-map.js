@@ -153,13 +153,14 @@
 
     // ---- places -------------------------------------------------------------
     async function geocode(name) {
+        const at = getCurrentAnalysisLocation();   // prefers this area when the spelling has to be guessed
         const res = await fetch('/search-location/', {
             method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
-            body: JSON.stringify({ query: name }),
+            body: JSON.stringify({ query: name, near: at ? { lat: at.lat, lon: at.lng } : undefined }),
         });
         const data = await res.json();
         if (!data.success) throw new Error('search failed');
-        return (data.results || []).map((r) => ({ lat: Number(r.lat), lon: Number(r.lon), full: r.display_name || name, name: shortName(r.display_name || name) }))
+        return (data.results || []).map((r) => ({ lat: Number(r.lat), lon: Number(r.lon), full: r.display_name || name, name: shortName(r.display_name || name), approximate: r.approximate === true }))
             .filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon));
     }
 
@@ -225,7 +226,9 @@
             return;
         }
         const onMap = dashboard();
-        say(`🔎 ${found.length === 1 ? 'Found' : `Found ${found.length} matches for`} ${bold(found.length === 1 ? found[0].name : name)}. `
+        const guessed = found[0].approximate;
+        say((guessed ? `🔎 I couldn't find that exact spelling of "${name}". Closest ${found.length === 1 ? 'match' : 'matches'}: ${bold(found.map((r) => r.name).filter((n, i, all) => all.indexOf(n) === i).join(' / '))}. `
+            : `🔎 ${found.length === 1 ? 'Found' : `Found ${found.length} matches for`} ${bold(found.length === 1 ? found[0].name : name)}. `)
             + (onMap ? `Showing ${found.length === 1 ? 'it' : 'the first one'} on the map.` : 'Tap to open it on the map.'), {
             items: found.map((r) => ({ title: r.name, sub: r.full, open: () => showArea(r) })),
             chips: [['📍 Popular places', `popular places in ${found[0].full}`], ['☕ Cafés', `find cafes in ${found[0].full}`]],

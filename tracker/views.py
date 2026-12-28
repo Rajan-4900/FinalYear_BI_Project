@@ -328,32 +328,26 @@ def chat_message(request):
 
 @csrf_exempt
 def search_location(request):
-    """Search for locations using Nominatim API (OpenStreetMap)"""
-    if request.method == 'POST':
+    """Search for a place in India (tracker/geocoding.py). POST {query, near?: {lat, lon}}"""
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'message': 'Invalid request method'})
+    from .geocoding import search_places
+    try:
         data = json.loads(request.body)
-        query = data.get('query', '')
-        
-        # Call Nominatim API for location search (India-only)
-        try:
-            url = "https://nominatim.openstreetmap.org/search"
-            headers = {'User-Agent': 'CrowdHeatmapApp/1.0'}
-            params = {
-                "q": query,
-                "format": "json",
-                "limit": 5,
-                "addressdetails": 1,
-                "countrycodes": "in",
-                # India bounding box: left,top,right,bottom
-                "viewbox": "68,37.5,97.5,6.5",
-                "bounded": 1,
-            }
-            response = requests.get(url, headers=headers, params=params, timeout=10)
-            results = response.json()
-            return JsonResponse({'success': True, 'results': results})
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)})
-    
-    return JsonResponse({'success': False, 'message': 'Invalid request method'})
+        query, near = data.get('query', ''), data.get('near')
+    except (ValueError, AttributeError):
+        return JsonResponse({'success': False, 'message': 'Invalid JSON'}, status=400)
+    try:
+        near = (float(near['lat']), float(near['lon']))
+        if not (-90 <= near[0] <= 90 and -180 <= near[1] <= 180):
+            near = None
+    except (TypeError, KeyError, ValueError):
+        near = None
+    try:
+        return JsonResponse({'success': True, 'results': search_places(query, near)})
+    except Exception:
+        logger.exception('Place search failed')
+        return JsonResponse({'success': False, 'error': 'Place search is unavailable right now. Please try again.'})
 
 
 @csrf_exempt
