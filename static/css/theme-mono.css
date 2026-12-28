@@ -397,9 +397,9 @@ body.theme-mono .leaflet-popup .popup-card .popup-footer small { color: #334155 
    (the mono theme otherwise turns names, badges and text-* values black). */
 body.theme-mono .place-flashcard,
 body.theme-mono .place-flashcard :is(.place-name, .place-type, .place-rank-badge, .place-rating, .place-distance, .place-score-badge,
-    .detail-value, .detail-value[class*="text-"], .flashcard-header > div > i, .place-rating i) { color: #ffffff !important; }
-body.theme-mono .place-flashcard .detail-label { color: rgba(255, 255, 255, 0.72) !important; }
-body.theme-mono .place-flashcard .place-distance { border-color: rgba(255, 255, 255, 0.35) !important; }
+    .revenue-confidence, .revenue-why, .revenue-why *, .detail-value, .detail-value[class*="text-"], .flashcard-header > div > i, .place-rating i) { color: #ffffff !important; }
+body.theme-mono .place-flashcard :is(.detail-label, .revenue-disclaimer) { color: rgba(255, 255, 255, 0.72) !important; }
+body.theme-mono .place-flashcard :is(.place-distance, .revenue-confidence) { border-color: rgba(255, 255, 255, 0.35) !important; }
 
 /* Narrower desktops: drop the title, then the button labels, before anything gets clipped. */
 @media (min-width: 992px) and (max-width: 1499.98px) {

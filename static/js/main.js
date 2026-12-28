@@ -1232,7 +1232,7 @@ function renderPopularPlacesFlashcards(places) {
                         <span class="detail-label">Peak Hour${peakLabel ? ` (${escapeHtml(peakLabel)})` : ''}</span>
                         <strong class="detail-value">${peak}</strong>
                     </div>
-                    <div class="detail-item">
+                    <div class="detail-item full-width">
                         <span class="detail-label">Customers per day (estimated)</span>
                         <strong class="detail-value">${escapeHtml(customersPerDayText(est, revData))}</strong>
                     </div>
@@ -1240,7 +1240,7 @@ function renderPopularPlacesFlashcards(places) {
                         <span class="detail-label">Business Health</span>
                         <strong class="detail-value">${escapeHtml(health)}</strong>
                     </div>
-                    <div class="detail-item full-width">
+                    <div class="detail-item">
                         <span class="detail-label">Location Score (not revenue)</span>
                         <strong class="detail-value ${colorClass}">${potential}/100</strong>
                     </div>
