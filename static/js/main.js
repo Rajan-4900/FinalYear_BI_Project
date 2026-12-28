@@ -4530,7 +4530,7 @@ async function updateCrowdIntensityDropdown(lat, lon, preloadedData = null) {
                 <div class="list-group-item d-flex justify-content-between align-items-center bg-dark text-light border-secondary">
                     <div><span class="badge bg-primary rounded-pill me-2">${idx + 1}</span><strong>${escapeHtml(rec)}</strong></div>
                 </div>`).join('')
-            + '</div><p class="mt-3 small text-muted">From the ML model, using this area\'s crowd level and mapped places.</p>';
+            + '</div><p class="mt-3 small text-muted">From the ML model, using the places mapped around this point. It shows what similar areas support, not guaranteed success.</p>';
         const suggestionCard = document.getElementById('business-suggestion-card');
         if (suggestionCard) { suggestionCard.style.display = 'block'; suggestionCard.classList.remove('d-none'); }
     }

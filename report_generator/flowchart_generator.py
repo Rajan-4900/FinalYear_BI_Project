@@ -127,7 +127,7 @@ def build_all(snapshot):
         {'text': 'Summarise points of interest', 'note': 'Counts by category; competitor matching'},
         {'text': 'Classify 9 sectors by feature count', 'kind': 'model',
          'note': '3 rings x 3 wedges. Density: High ≥60/km², Medium 25–59, Low <25'},
-        {'text': 'ML business recommendation', 'kind': 'model', 'note': 'Decision tree on intensity + area type'},
+        {'text': 'ML business recommendation', 'kind': 'model', 'note': 'Area model on nearby places'},
         {'text': 'Feasibility rules (Go / No-Go)', 'kind': 'output',
          'note': 'Dataset list, model match, or 2+ similar places nearby'},
     ])
@@ -138,13 +138,10 @@ def build_all(snapshot):
                  f"{heat.get('counts', {}).get('medium', 0)} Medium, {heat.get('counts', {}).get('low', 0)} Low"},
         {'text': 'Dominant intensity = High if any sector is High, else Medium if any is Medium, else Low',
          'note': f"Result: {heat.get('dominant', 'unknown')}"},
-        {'text': 'Infer area type from nearby amenity tags',
-         'note': f"Result: {rec.get('area_hint') or 'no clear type (default variant used)'}"},
-        {'text': 'Map to a (shops, area) example from the training data',
-         'note': 'Fixed lookup per intensity level'},
-        {'text': 'Decision tree predicts one business label', 'kind': 'model',
-         'note': '72 labelled training rows; outputs a label, not a score'},
-        {'text': 'Alternatives = predictions for the other intensity levels', 'kind': 'output',
+        {'text': 'Count nearby places by type', 'note': 'Within 1 km, and 1-2 km away'},
+        {'text': 'Area model: is each category normally found in such an area?', 'kind': 'model',
+         'note': 'Supported, unsure or unlikely' if rec.get('area_model') else 'Too few places here: crowd-level lookup used'},
+        {'text': 'Suggest the supported category with the fewest existing outlets', 'kind': 'output',
          'note': f"Primary: {nice(rec.get('primary')) or 'n/a'}"},
     ])
 

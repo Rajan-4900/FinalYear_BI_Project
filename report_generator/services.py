@@ -15,6 +15,8 @@ from django.conf import settings
 from django.db import close_old_connections, connection
 from django.utils import timezone
 
+from business_intelligence import area_model
+
 from . import ai_writer, chart_generator, content, flowchart_generator
 from .data_collector import CollectionError, collect_analysis
 from .models import Report
@@ -265,7 +267,7 @@ def _kpis(s):
                      'kind_label': 'Observed', 'note': f"Dominant level: {heat['dominant']}"})
     if rec.get('status') == 'ok':
         kpis.append({'label': 'ML recommendation', 'value': rec['primary'], 'kind': 'estimate',
-                     'kind_label': 'Model', 'note': 'Decision-tree label'})
+                     'kind_label': 'Model', 'note': 'Area model' if rec.get('area_model') else 'Crowd-level lookup'})
     if feas.get('status') == 'ok':
         kpis.append({'label': f"Feasibility: {content.nice(feas['business_type'])}",
                      'value': 'Feasible' if feas['feasible'] else 'Not feasible', 'kind': 'estimate',
@@ -339,6 +341,7 @@ def build_context(report, snapshot, texts, risks, charts, flows):
         'ranked_candidates': ranked,
         'group_label': roadmap['group_label'],
         'model_rows': _model_rows(),
+        'area_model_test': area_model.load_model()['evaluation']['test_unseen_cities'],
         'ring_width': round(report.radius_m / 3),
         'thresholds': {'high': HIGH_DENSITY_PER_KM2, 'medium': MEDIUM_DENSITY_PER_KM2,
                        'high_minus_one': HIGH_DENSITY_PER_KM2 - 1},

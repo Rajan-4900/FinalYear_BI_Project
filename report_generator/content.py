@@ -400,7 +400,7 @@ def candidate_text(s, cand):
     rec = s.get('recommendation') or {}
     why = []
     if cand['source'].startswith('ML model (primary)'):
-        why.append(f"The decision-tree model chose it for a {rec.get('intensity', 'unknown')}-intensity area"
+        why.append(f"The area model chose it for a {rec.get('intensity', 'unknown')}-intensity area"
                    + (f" with a '{rec['area_hint']}' character inferred from nearby places." if rec.get('area_hint') else '.'))
         if rec.get('reasoning'):
             why.append(f"Model note: {rec['reasoning'].rstrip('.')}.")

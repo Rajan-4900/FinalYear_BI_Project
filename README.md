@@ -364,7 +364,7 @@ places' map data (two at a time) while the current one is analysed.
 | 🐍 Backend | Django 5.2 / 6.0, Django Channels + Daphne (ASGI, WebSockets) |
 | 🖥️ Frontend | HTML, CSS, vanilla JavaScript, Bootstrap 5, Leaflet, Three.js r128 |
 | 🗺️ Map data | OpenStreetMap: Nominatim (geocoding), Overpass API (places) |
-| 🧠 Models | Scikit-Learn decision tree (business type), public-data revenue estimate (Census 2011, HCES 2023-24, Huff share), Extended Huff location score |
+| 🧠 Models | Area model (which business categories an area supports, trained on OpenStreetMap data from 10 cities), public-data revenue estimate (Census 2011, HCES 2023-24, Huff share), Extended Huff location score |
 | 🤖 AI (optional) | Google Gemini (assistant and report text), xAI Grok (risk review) |
 | 🔐 Supabase | Auth, plus Postgres with row-level security for profiles, favorites, history and activity logs |
 | 🗄️ Django database | Supabase Postgres when `DATABASE_URL` is set, else local SQLite (startup inquiries, contact messages, generated PDF reports) |
@@ -643,8 +643,11 @@ data for a new area is still being fetched.
 - It measures how built-up and commercial an area is. It is **not** a people count.
 
 **🌳 ML model**
-- A `DecisionTreeClassifier` trained on `crowd_heatmap_project/business_dataset.csv`
-  (crowd level, shop density, area type → business). Retrain with `./run.sh train`.
+- Says which of 11 business categories an area supports, from the other places mapped around it.
+- On four unseen cities: **80.0%** accuracy over all answers (always guessing the most common answer: 56.3%), and
+  **90.1%** on the 64% of answers where it is confident. The rest are reported as "unsure".
+- It matches what is mapped; it does not predict business success. Details: [docs/AREA_MODEL.md](docs/AREA_MODEL.md).
+- Where too few places are mapped, the older `DecisionTreeClassifier` lookup is used (72 rows, not validated).
 
 **💰 Revenue estimate** (`business_intelligence/revenue_model/`)
 - `local demand = catchment population × spend per person on the category × share spent locally`.
@@ -718,6 +721,7 @@ data for a new area is still being fetched.
 | 🎨 [designs/DESIGN.md](designs/DESIGN.md) | Design system for the signed-in pages |
 | 📄 [docs/REPORT_GENERATION.md](docs/REPORT_GENERATION.md) | PDF report pipeline |
 | 💰 [docs/REVENUE_STRUCTURE_REPORT.md](docs/REVENUE_STRUCTURE_REPORT.md) | How revenue estimates are made: formula, sources, every assumption, benchmark checks |
+| 🧠 [docs/AREA_MODEL.md](docs/AREA_MODEL.md) | Business-type model: data, method, measured accuracy, limits |
 | 🔐 [docs/AUTH_STRUCTURE_SUMMARY.md](docs/AUTH_STRUCTURE_SUMMARY.md) | How authentication is wired |
 | ▶️ [docs/RUN_INSTRUCTIONS.md](docs/RUN_INSTRUCTIONS.md) | Running the project |
 | 🧪 [docs/STATIC_TESTING.md](docs/STATIC_TESTING.md) | Testing static files |

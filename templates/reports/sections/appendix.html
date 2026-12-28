@@ -20,7 +20,7 @@
   <thead><tr><th>Source</th><th>Details</th><th>Retrieved</th></tr></thead>
   <tbody>
   {% for src in s.sources %}<tr><td>{{ src.name }}</td><td class="small">{{ src.detail }}. {{ src.note }}</td><td class="small">{{ src.retrieved_at }}</td></tr>{% endfor %}
-    <tr><td>ML business model</td><td class="small">scikit-learn decision tree trained on crowd_heatmap_project/business_dataset.csv ({{ model_rows }} rows)</td><td class="small">Bundled with the platform</td></tr>
+    <tr><td>ML business model</td><td class="small">Logistic regression on OpenStreetMap areas from 10 Indian cities (docs/AREA_MODEL.md); a {{ model_rows }}-row decision tree where too few places are mapped</td><td class="small">Bundled with the platform</td></tr>
     <tr><td>Revenue engine</td><td class="small">Extended Huff spatial model (business_intelligence/prediction_engine), parameters in its config.py</td><td class="small">Bundled with the platform</td></tr>
   </tbody>
 </table>

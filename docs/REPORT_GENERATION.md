@@ -39,7 +39,7 @@ templates/reports/    report.html + sections/*.html
 | Report section | Source |
 |---|---|
 | Heatmap sectors, thresholds, dominant intensity | `business_intelligence/analysis.py: classify_sectors` (also used by `/analyze-crowd-intensity/`) |
-| ML recommendation, alternatives, dataset choices | `analysis.build_business_prediction` → `predict_business` (decision tree) |
+| ML recommendation, alternatives, dataset choices | `analysis.build_business_prediction` → `recommend_for_area` (area model; decision tree where too few places are mapped) |
 | Go/No-Go feasibility | `analysis.evaluate_feasibility` (also used by `/check-feasibility/`) |
 | Revenue, range, potential/confidence scores, risk | `business_intelligence/utils.calculate_smart_revenue` (Extended Huff engine) |
 | Revenue breakdown (visitor proxy, market share, competition adjustment) | the engine's own layers (`FeatureExtractor`, `HuffModel`, `ExtendedHuffModel`) run with the same inputs; discarded unless they reproduce the engine's daily revenue exactly |
@@ -58,7 +58,7 @@ Cover, contents, then:
 1. **Executive summary**: KPI cards (each tagged Observed, Model or Estimate), summary, advantages, risks, scenarios, next steps, missing data.
 2. **Location overview**: coordinates, radius, collection time, feature counts by category, a map of mapped features, flowchart A (analysis pipeline).
 3. **Crowd heatmap analysis**: the live screenshot (or a labelled reconstruction), sector counts, sector chart and table, interpretation and limits.
-4. **Business recommendations**: what the model is (72-row decision tree, label only), a candidate comparison with engine scores, feasibility per candidate, explanations, flowchart B.
+4. **Business recommendations**: what the model is, its measured accuracy and its verdict per category, a candidate comparison with engine scores, feasibility per candidate, explanations, flowchart B.
 5. **Competition and market**: matched competitors, distance chart, nearest places, and the engine's accessibility/demand indicators (labelled as proxies).
 6. **Revenue forecast**: daily/monthly/annual gross sales, conservative/base/optimistic scenarios, a step-by-step breakdown, engine assumptions, flowchart D.
 7. **Business feasibility**: the platform's Go/No-Go result with each rule shown as met or not met, what the check does not cover, and conditions to satisfy before investing.

@@ -178,7 +178,7 @@ def _build_trusted_location_context(
     # cut to the 2 km the assistant reports on.
     from business_intelligence import analysis as area_analysis
     from business_intelligence import utils
-    from business_intelligence.analysis import _infer_area_from_pois, predict_business
+    from business_intelligence.analysis import recommend_for_area
 
     fetched = area_analysis.fetch_area_pois(lat, lon, area_analysis.HEATMAP_RADIUS_M)
     if fetched['status'] != 'ok':
@@ -192,8 +192,7 @@ def _build_trusted_location_context(
     dominant_intensity = grid['dominant']
 
     # 3. Machine Learning Business Prediction
-    area_hint = _infer_area_from_pois(elements)
-    predicted_business = predict_business(dominant_intensity, area_hint=area_hint)
+    predicted_business, _ = recommend_for_area(dominant_intensity, elements, lat, lon)
     target_business = requested_business or predicted_business
 
     # 4. Count nearby direct competitors

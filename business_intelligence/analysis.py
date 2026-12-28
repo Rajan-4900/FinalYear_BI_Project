@@ -613,15 +613,28 @@ def classify_sectors(elements, lat, lon, radius_m=HEATMAP_RADIUS_M):
     }
 
 
-def build_business_prediction(dominant, elements):
+def recommend_for_area(dominant, elements, lat, lon):
+    """
+    (business, area model rows). The rows come from area_model.assess_area(); they are None, and the
+    business is the old crowd-level lookup, where too few places are mapped for the model.
+    """
+    from . import area_model
+    rows = area_model.assess_area(lat, lon, elements)
+    if rows:
+        return rows[0]['business'], rows
+    return predict_business(dominant, area_hint=_infer_area_from_pois(elements)), None
+
+
+def build_business_prediction(dominant, elements, lat, lon):
     """ML business prediction block returned by /analyze-crowd-intensity/."""
     area_hint = _infer_area_from_pois(elements)
-    primary = predict_business(dominant, area_hint=area_hint)
+    primary, rows = recommend_for_area(dominant, elements, lat, lon)
     # Business options sourced directly from the CSV
     csv_choices = get_business_choices_for_intensity(dominant)
-    alternatives = []
+    alternatives = [{'business': r['business'], 'intensity': dominant}
+                    for r in (rows or [])[1:] if r['verdict'] == 'supported']
     for alt_level in ['high', 'medium', 'low']:
-        if alt_level != dominant:
+        if not rows and alt_level != dominant:
             alt_biz = predict_business(alt_level)
             if alt_biz and alt_biz != primary and alt_biz not in [a['business'] for a in alternatives]:
                 alternatives.append({'business': alt_biz, 'intensity': alt_level})
@@ -634,6 +647,7 @@ def build_business_prediction(dominant, elements):
         'choices': csv_choices,
         'intensity': dominant,
         'area_hint': area_hint,
+        'area_model': rows,
     }
 
 
@@ -667,8 +681,9 @@ _FEASIBILITY_SYNONYMS = {
 }
 
 
-def evaluate_feasibility(elements, lat, lon, business_type):
+def evaluate_feasibility(elements, lat, lon, business_type, area_elements=None):
     """
+    `area_elements`: every feature within 2 km (all tags), which the area model needs.
     Go/No-Go rules used by /check-feasibility/. Returns the endpoint's fields
     plus the evidence behind the decision (which rules fired, sector counts).
     """
@@ -708,7 +723,11 @@ def evaluate_feasibility(elements, lat, lon, business_type):
         dominant = 'medium'
 
     allowed_businesses = [b.lower().replace(' ', '_') for b in get_business_choices_for_intensity(dominant)]
-    recommended_primary = predict_business(dominant, _infer_area_from_pois(elements)).lower().replace(' ', '_')
+    if area_elements is None:
+        recommended = predict_business(dominant, _infer_area_from_pois(elements))
+    else:
+        recommended = recommend_for_area(dominant, area_elements, lat, lon)[0]
+    recommended_primary = recommended.lower().replace(' ', '_')
 
     evidence = {
         'similar_businesses_found': found_count,
@@ -846,7 +865,7 @@ def _rec_key(name):
     return str(name or '').strip().lower().replace('-', ' ').replace(' ', '_')
 
 
-def recommendation_candidates(dominant, elements):
+def recommendation_candidates(dominant, elements, lat, lon):
     """
     Candidate businesses: the ML model's primary + alternatives (weighted),
     the CSV categories for this crowd level, and every category the revenue
@@ -861,7 +880,7 @@ def recommendation_candidates(dominant, elements):
             out.append((str(name).replace('_', ' ').title() if name.islower() else str(name), role, level))
 
     try:
-        pred = build_business_prediction(dominant, elements)
+        pred = build_business_prediction(dominant, elements, lat, lon)
     except Exception:
         logger.exception('ML prediction failed for recommendations')
         pred = None
@@ -924,7 +943,7 @@ def recommend_businesses(lat: float, lon: float, radius_m: int = 5000, location_
     clean_loc = (location_name or 'Selected Area').split(',')[0].strip()
     wanted = _rec_key(category) if category else None
     scored = []
-    for name, role, level in recommendation_candidates(grid['dominant'], elements):
+    for name, role, level in recommendation_candidates(grid['dominant'], elements, lat, lon):
         key = _rec_key(name)
         if wanted and wanted != key and wanted not in key:
             continue

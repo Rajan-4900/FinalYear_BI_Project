@@ -5,7 +5,7 @@ Every number here comes from the platform's existing engines, run on the
 server for the requested coordinates:
 
   * business_intelligence.analysis   – Overpass fetch, 9-sector heatmap,
-                                       decision-tree recommendation, Go/No-Go rules
+                                       area-model recommendation, Go/No-Go rules
   * business_intelligence.utils      – calculate_smart_revenue (Extended Huff engine)
   * business_intelligence.prediction_engine – the engine's layers, to expose the
                                        intermediate values behind the forecast
@@ -406,9 +406,9 @@ def collect_analysis(lat, lon, name, radius_m, business_type='', progress=None, 
                                   'The website shows a placeholder marker at the centre; it is not a measurement.'})
     progress('crowd')
 
-    # --- ML recommendation (decision tree) ---
+    # --- ML recommendation (area model) ---
     try:
-        prediction = analysis.build_business_prediction(snapshot['heatmap']['dominant'], elements)
+        prediction = analysis.build_business_prediction(snapshot['heatmap']['dominant'], elements, lat, lon)
         snapshot['recommendation'] = {'status': 'ok', **prediction}
     except Exception as exc:
         logger.exception('ML prediction failed')
@@ -418,8 +418,8 @@ def collect_analysis(lat, lon, name, radius_m, business_type='', progress=None, 
 
     # Business category for the report: the user's choice, else the top pick of the platform's location
     # ranking (crowd level, competition within 1 km and revenue potential at this spot), so it follows the
-    # area's data. The ML label alone is a fixed lookup per crowd level (every medium-crowd area gets the
-    # same answer), so it is only the fallback when the ranking cannot run.
+    # area's data. The area model's pick
+    # is only the fallback when the ranking cannot run.
     ranking, ranked = None, ''
     if not business_type and elements:
         try:
@@ -444,12 +444,13 @@ def collect_analysis(lat, lon, name, radius_m, business_type='', progress=None, 
     # within 2000 m (build_feasibility_query). Those are exactly the features
     # of the main query that carry one of these keys, so filtering locally
     # gives the rules identical input without a second Overpass request.
-    feas_elements = feasibility_elements(analysis.elements_within(elements, lat, lon, 2000))
+    near_elements = analysis.elements_within(elements, lat, lon, 2000)
+    feas_elements = feasibility_elements(near_elements)
     if not target:
         snapshot['feasibility'] = {'status': 'unavailable', 'reason': 'No business type was available to test.'}
         missing.append({'item': 'Feasibility check', 'reason': snapshot['feasibility']['reason']})
     else:
-        verdict = analysis.evaluate_feasibility(feas_elements, lat, lon, target)
+        verdict = analysis.evaluate_feasibility(feas_elements, lat, lon, target, area_elements=near_elements)
         snapshot['feasibility'] = {'status': 'ok', 'business_type': target,
                                    'features_considered': len(feas_elements), **verdict}
         sources.append({
@@ -503,7 +504,7 @@ def collect_analysis(lat, lon, name, radius_m, business_type='', progress=None, 
             logger.exception('Candidate revenue failed for %s', cand['business'])
             row['revenue_error'] = True
         row['competitors'] = _competitors(elements, lat, lon, cand['business'])['count']
-        row['feasible'] = analysis.evaluate_feasibility(feas_elements, lat, lon, cand['business'])['feasible']
+        row['feasible'] = analysis.evaluate_feasibility(feas_elements, lat, lon, cand['business'], area_elements=near_elements)['feasible']
         candidates.append(row)
     snapshot['candidates'] = candidates
     snapshot['revenue_timeseries'] = _revenue_timeseries(elements, lat, lon, radius_m, collected_at)

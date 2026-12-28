@@ -21,8 +21,7 @@ from .analysis import (  # noqa: F401  (re-exported for existing importers)
     get_business_choices_for_intensity,
     get_all_business_choices,
     _INTENSITY_VARIANTS,
-    _infer_area_from_pois,
-    predict_business,
+    recommend_for_area,
     _OVERPASS_URLS,
     _run_overpass_query,
     _build_overpass_query,
@@ -497,7 +496,7 @@ def compute_area_analysis(lat, lon, location_name='Selected Location', radius_m=
         grid = classify_sectors(elements, lat, lon, radius_m)
         business_prediction = None
         try:
-            business_prediction = build_business_prediction(grid['dominant'], elements)
+            business_prediction = build_business_prediction(grid['dominant'], elements, lat, lon)
             business_prediction.pop('area_hint', None)
         except Exception:
             logger.exception('ML prediction failed')
@@ -640,7 +639,7 @@ def feasibility_verdict(lat, lon, business_type):
     elements, unavailable = _area_elements(lat, lon, 2000)
     if unavailable is not None:
         return None, unavailable
-    return evaluate_feasibility(feasibility_elements(elements), lat, lon, business_type), None
+    return evaluate_feasibility(feasibility_elements(elements), lat, lon, business_type, area_elements=elements), None
 
 
 @csrf_exempt
@@ -724,14 +723,13 @@ def analyze_location(request):
     crowd_score = utils.calculate_crowd_score(elements)
 
     # Recommended business from location dynamics when caller did not pass specific type.
-    area_hint = _infer_area_from_pois(elements)
     if crowd_score >= 70:
         dominant = 'high'
     elif crowd_score >= 35:
         dominant = 'medium'
     else:
         dominant = 'low'
-    recommended_business = predict_business(dominant, area_hint=area_hint)
+    recommended_business, _ = recommend_for_area(dominant, elements, lat, lon)
 
     return JsonResponse({
         'success': True,

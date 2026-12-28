@@ -7,7 +7,15 @@
   (for this {{ s.recommendation.intensity }}-intensity area{% if s.recommendation.area_hint %} with a "{{ s.recommendation.area_hint }}" character inferred from nearby places{% endif %}).
   {% if s.requested_business %}You selected <strong>{{ s.requested_business }}</strong> <span class="tag tag-user">Your input</span>; the forecast, competition and feasibility sections focus on your choice.{% endif %}
 </div>
-<p class="small"><strong>What the model is.</strong> A decision tree (scikit-learn) trained on {{ model_rows }} hand-labelled examples that pair a crowd level, shop density and area type with a business. It returns one label and no score, so it cannot say how much better one business is than another, and its output is not a probability. The alternatives are the model's answers for the <em>other</em> intensity levels. Businesses listed in the training data for a {{ s.recommendation.intensity }}-intensity area: {{ s.recommendation.choices|join:", " }}.</p>
+{% if s.recommendation.area_model %}
+<p class="small"><strong>What the model is.</strong> A logistic-regression model trained on OpenStreetMap data from 10 Indian cities. For each category it asks whether an area with these surroundings (other places within 1 km, all places 1–2 km away) normally has one within 1 km. On four cities it had never seen, it was right {% widthratio area_model_test.accuracy_all 1 100 %}% of the time overall, and {% widthratio area_model_test.accuracy_confident 1 100 %}% of the time on the {% widthratio area_model_test.confident_share 1 100 %}% of answers where it was confident; the rest are shown as "unsure". It measures agreement with what is mapped, not whether a new business will succeed. Among supported categories, the one with the fewest existing outlets for its type is suggested first; that ordering is a rule of thumb.</p>
+<table>
+  <thead><tr><th>Category</th><th>Area supports it?</th><th class="num">Model probability</th><th class="num">Mapped within 1 km</th></tr></thead>
+  <tbody>{% for r in s.recommendation.area_model %}<tr><td>{{ r.business }}</td><td>{{ r.verdict|title }}</td><td class="num">{% widthratio r.probability 1 100 %}%</td><td class="num">{{ r.existing_within_1km }}</td></tr>{% endfor %}</tbody>
+</table>
+{% else %}
+<p class="small"><strong>What the model is.</strong> Too few places are mapped here for the area model, so this is the older fallback. A decision tree (scikit-learn) trained on {{ model_rows }} hand-labelled examples that pair a crowd level, shop density and area type with a business. It returns one label and no score, so it cannot say how much better one business is than another, and its output is not a probability. The alternatives are the model's answers for the <em>other</em> intensity levels. Businesses listed in the training data for a {{ s.recommendation.intensity }}-intensity area: {{ s.recommendation.choices|join:", " }}.</p>
+{% endif %}
 {% else %}
 <p class="unavailable">Data unavailable for this analysis. {{ s.recommendation.reason }}</p>
 {% endif %}
