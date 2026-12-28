@@ -161,6 +161,7 @@
     let query = '';
     const summaries = new Map();   // favorite id -> top recommendation summary (or {error})
     const selectedIds = new Set();  // favorites ticked for the comparison report
+    let reportJob = null;           // the report being generated: { favId (null = collective), label }
     let userPos = null;
 
     const osmLink = (p) => `https://www.openstreetmap.org/?mlat=${p.latitude}&mlon=${p.longitude}#map=17/${p.latitude}/${p.longitude}`;
@@ -184,7 +185,7 @@
     function summaryHtml(f) {
         const s = summaries.get(f.id);
         if (!s) return (f.analysis && ['fresh', 'stale'].includes(f.analysis.status))
-            ? '<div class="fav-summary muted"><i class="fas fa-spinner fa-spin me-1"></i>Loading saved analysis…</div>' : '';
+            ? '<div class="fav-summary fav-loading muted"><i class="fas fa-spinner fa-spin"></i>Loading saved analysis…</div>' : '';
         if (s.error) return '';
         const inr = (v) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
         return `<div class="fav-summary">
@@ -214,6 +215,7 @@
             ${summaryHtml(f)}
             <div class="fav-actions">
                 <a class="fav-open" href="${openUrl(f)}"><i class="fas fa-crosshairs"></i> Open location</a>
+                <button type="button" class="fav-open fav-report" data-id="${f.id}" title="Full PDF report of this place only" ${reportJob ? 'disabled' : ''}>${cardReportHtml(f.id)}</button>
                 <a href="${osmLink(f)}" target="_blank" rel="noopener noreferrer" title="Open in OpenStreetMap"><i class="fas fa-up-right-from-square"></i> OSM</a>
                 <button type="button" class="fav-remove" data-id="${f.id}"><i class="fas fa-trash"></i> Remove</button>
             </div>
@@ -362,52 +364,74 @@
         }
     }
 
-    function updateExportButton() {
+    /** Label of a report button: its live stage while its own report runs, else the idle text. */
+    const runningHtml = () => `<i class="fas fa-spinner fa-spin"></i> ${esc(reportJob.label)}…`;
+    const cardReportHtml = (id) => (reportJob && reportJob.favId === id ? runningHtml()
+        : '<i class="fas fa-file-pdf"></i> Download report');
+
+    /** Repaint the collective button and every card's button. Only one report runs per account at a time. */
+    function paintReportButtons() {
         const btn = $('btn-download-favs-report');
-        if (!btn || btn.dataset.busy) return;
         const n = selectedIds.size;
-        btn.innerHTML = `<i class="fas fa-file-pdf me-1"></i> ${n ? `Download Report for ${n} Selected` : 'Download All Favorites Report'}`;
+        if (btn) {
+            btn.disabled = !!reportJob;
+            btn.innerHTML = reportJob && reportJob.favId === null ? runningHtml()
+                : `<i class="fas fa-file-pdf me-1"></i> ${n ? `Download Report for ${n} Selected` : 'Download All Favorites Report'}`;
+        }
+        page.querySelectorAll('.fav-report').forEach((b) => {
+            b.disabled = !!reportJob;
+            b.innerHTML = cardReportHtml(Number(b.dataset.id));
+        });
     }
 
-    // Full-detail comparison PDF: queued on the server, stored under "Generated Business Reports".
-    async function downloadFavoritesReportPdf() {
-        const btn = $('btn-download-favs-report');
-        const setBtn = (html) => { if (btn) btn.innerHTML = html; };
-        if (btn) { btn.disabled = true; btn.dataset.busy = '1'; }
+    /**
+     * Generate and download a PDF, stored under "Generated Business Reports".
+     * favId: the full report of that one place; null: the collective comparison of the
+     * ticked places (all of them when none is ticked) plus its detailed copy.
+     */
+    async function downloadFavoritesReportPdf(favId = null) {
+        if (reportJob) return;
+        const individual = favId !== null;
+        const setLabel = (text) => { reportJob = { favId, label: text }; paintReportButtons(); };
+        setLabel('Starting report');
         try {
-            const body = selectedIds.size ? { ids: [...selectedIds] } : {};
-            setBtn('<i class="fas fa-spinner fa-spin me-1"></i> Starting report…');
-            let job;
+            const body = individual ? { ids: [favId], individual: true } : selectedIds.size ? { ids: [...selectedIds] } : {};
+            let status;
             try {
-                job = await api('/api/favorites/report/', { method: 'POST', body: JSON.stringify(body) });
+                status = await api('/api/favorites/report/', { method: 'POST', body: JSON.stringify(body) });
             } catch (err) {
-                if (err.status === 409 && err.data && err.data.report_id) job = { report_id: err.data.report_id };
-                else throw err;
+                // Another report is running (e.g. started before a reload). Only a collective one may be
+                // resumed by the collective button; anything else would download the wrong report.
+                const running = err.status === 409 && err.data && err.data.report_id;
+                if (!running || individual) throw err;
+                status = await api(`/api/reports/${running}/status/`);
+                if (status.kind !== 'favorites') throw err;
             }
+            const reportId = status.report_id;
             const started = Date.now();
-            let status = job;
             while (status.status !== 'succeeded') {
                 if (status.status === 'failed') throw new Error(status.error || 'Report generation failed.');
                 if (Date.now() - started > 8 * 60 * 1000) throw new Error('The report is taking longer than expected. It will appear in the list when ready.');
                 const active = (status.stages || []).find((st) => st.state === 'active');
-                setBtn(`<i class="fas fa-spinner fa-spin me-1"></i> ${esc(active ? active.label : 'Working')}…`);
+                setLabel(active ? active.label : 'Working');
                 await new Promise((r) => setTimeout(r, 2000));
-                status = await api(`/api/reports/${job.report_id}/status/`);
+                status = await api(`/api/reports/${reportId}/status/`);
             }
-            await downloadReportPdf(job.report_id);
-            if (status.detailed_download_url) {
-                await downloadReportPdf(job.report_id, 'detailed');
+            await downloadReportPdf(reportId);
+            if (individual) {
+                toast(`Report ready (${status.page_count} pages). It is also saved under Generated Business Reports.`, 'success');
+            } else if (status.detailed_download_url) {
+                await downloadReportPdf(reportId, 'detailed');
                 toast(`Report (${status.page_count} pages) and detailed copy (${status.detailed_page_count} pages) ready. Both are also saved under Generated Business Reports.`, 'success');
             } else {
                 toast(`Report ready (${status.page_count} pages), but the detailed copy could not be created. The report is also saved under Generated Business Reports.`, 'warning');
             }
-            renderReports();
         } catch (err) {
             toast(err.message || 'Export failed', 'error');
-            renderReports();
         } finally {
-            if (btn) { btn.disabled = false; delete btn.dataset.busy; }
-            updateExportButton();
+            reportJob = null;
+            paintReportButtons();
+            renderReports();
         }
     }
 
@@ -439,7 +463,7 @@
         if (box) {
             const id = Number(box.dataset.id);
             if (box.checked) selectedIds.add(id); else selectedIds.delete(id);
-            updateExportButton();
+            paintReportButtons();
             return;
         }
         const chip = e.target.closest('.fav-chip');
@@ -450,7 +474,7 @@
             try {
                 await api(`/api/favorites/${rm.dataset.id}/`, { method: 'DELETE' });
                 selectedIds.delete(Number(rm.dataset.id));
-                updateExportButton();
+                paintReportButtons();
                 all = await load();
                 if (activeCategory && !all.some((f) => f.category === activeCategory)) activeCategory = '';
                 renderFavorites();
@@ -461,6 +485,11 @@
         const repBtn = e.target.closest('.download-report-btn');
         if (repBtn) {
             downloadReportPdf(repBtn.dataset.id, repBtn.dataset.copy);
+            return;
+        }
+        const oneBtn = e.target.closest('.fav-report');
+        if (oneBtn) {
+            downloadFavoritesReportPdf(Number(oneBtn.dataset.id));
             return;
         }
         const favRepBtn = e.target.closest('#btn-download-favs-report');

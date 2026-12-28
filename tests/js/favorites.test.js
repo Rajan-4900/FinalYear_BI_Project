@@ -193,3 +193,61 @@ test('one click downloads the comparison report and its detailed copy', async ()
     await tick();
     assert.equal(calls.at(-1).url, detailed);
 });
+
+/** Stub the report endpoints; `start` answers the POST and `status` the polling. */
+function stubReports(w, { start, status }) {
+    const saved = [], posts = [];
+    const base = w.fetch;
+    const reply = ({ code = 200, ...data }) => ({ ok: code < 400, status: code, json: async () => data });
+    w.fetch = async (url, opts = {}) => {
+        if (url === '/api/favorites/report/') { posts.push(JSON.parse(opts.body)); return reply(await start()); }
+        if (url.endsWith('/status/')) return reply(status);
+        if (url.includes('/download/')) {
+            return { ok: true, status: 200, blob: async () => ({}), headers: { get: () => 'attachment; filename="one.pdf"' } };
+        }
+        return base(url, opts);
+    };
+    w.URL.createObjectURL = () => 'blob:x';
+    w.URL.revokeObjectURL = () => {};
+    w.HTMLAnchorElement.prototype.click = function () { saved.push(this.download); };
+    return { saved, posts };
+}
+
+test('a card downloads the report of that place only, and blocks other reports meanwhile', async () => {
+    const { w, toasts } = setup();
+    await tick(80);
+    let finish;
+    const gate = new Promise((r) => { finish = r; });
+    const { saved, posts } = stubReports(w, { start: () => gate });
+    const cardBtn = (id) => w.document.querySelector(`.fav-report[data-id="${id}"]`);
+    const all = w.document.getElementById('btn-download-favs-report');
+    w.document.querySelector('.fav-select-box[data-id="1"]').click();  // ticks do not affect a card's own report
+    cardBtn(2).click();
+    await tick();
+    assert.match(cardBtn(2).innerHTML, /fa-spin/);
+    assert.doesNotMatch(cardBtn(1).innerHTML + all.innerHTML, /fa-spin/, 'only the clicked button shows progress');
+    assert.ok(cardBtn(1).disabled && cardBtn(2).disabled && all.disabled);
+    w.document.getElementById('fav-search').dispatchEvent(new w.Event('input'));  // re-renders the cards
+    assert.ok(cardBtn(2).disabled && /fa-spin/.test(cardBtn(2).innerHTML), 'progress survives a re-render');
+    finish({ code: 202, success: true, report_id: 'r2', status: 'succeeded', kind: 'single', page_count: 12 });
+    await tick(60);
+    assert.deepEqual(posts, [{ ids: [2], individual: true }]);
+    assert.deepEqual(saved, ['one.pdf']);
+    assert.match(toasts.at(-1), /Report ready \(12 pages\)/);
+    assert.equal(cardBtn(2).disabled, false);
+    assert.match(all.textContent, /1 Selected/);
+});
+
+test('a different report already running is never downloaded in its place', async () => {
+    const { w, toasts } = setup();
+    await tick(80);
+    const busy = { code: 409, success: false, error: 'A report is already being generated for your account.', report_id: 'r9' };
+    const { saved } = stubReports(w, { start: () => busy,
+        status: { success: true, report_id: 'r9', status: 'succeeded', kind: 'single', page_count: 12 } });
+    for (const sel of ['.fav-report[data-id="2"]', '#btn-download-favs-report']) {
+        w.document.querySelector(sel).click();
+        await tick(60);
+        assert.match(toasts.at(-1), /already being generated/);
+    }
+    assert.deepEqual(saved, []);
+});

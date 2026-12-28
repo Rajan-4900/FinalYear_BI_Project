@@ -45,6 +45,8 @@
     .fav-an-none { color: #8a8a8a; border-style: dashed; }
     .fav-summary { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 6px; background: rgba(255,255,255,.04);
                    border: 1px solid rgba(255,255,255,.08); font-size: .78rem; color: #cbd5e1; }
+    /* A row, so the icon keeps its own size: stretched to the box width, fa-spin swings it around the whole card. */
+    .fav-summary.fav-loading { flex-direction: row; align-items: center; gap: 8px; }
     .fav-summary.muted { color: #8a8a8a; }
     .fav-summary-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: #8a8a8a; }
     .fav-summary strong { color: #f1f5f9; font-size: .88rem; }
@@ -78,7 +80,7 @@
                         <i class="fas fa-file-pdf me-1"></i> Download All Favorites Report
                     </button>
                 </div>
-                <p class="sub">Locations and places you've saved from the heatmap, search, Popular Places and recommendations. Open one to jump straight to its analysis; tick places to compare only those in the report.</p>
+                <p class="sub">Locations and places you've saved from the heatmap, search, Popular Places and recommendations. Open one to jump straight to its analysis; download a report for one place from its card, or one collective report comparing them all (tick places to include only those).</p>
                 <div class="fav-search-wrap d-none">
                     <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
                     <input type="search" id="fav-search" class="form-control form-control-sm" placeholder="Search saved locations" aria-label="Search saved locations">

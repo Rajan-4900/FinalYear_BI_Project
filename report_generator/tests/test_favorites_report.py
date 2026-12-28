@@ -107,6 +107,23 @@ class FavoritesReportTests(TestCase):
         report = Report.objects.get(id=resp.json()['report_id'])
         self.assertEqual([p['name'] for p in report.places], ['Reliance Fresh', 'Prarthana School'])
 
+    def test_individual_report_is_the_full_single_location_report(self):
+        rid = self.export({'ids': [12], 'individual': True}).json()['report_id']
+        report = Report.objects.get(id=rid)
+        self.assertEqual((report.kind, report.location_name, report.business_type, report.places),
+                         (Report.SINGLE, 'Reliance Fresh', 'supermarket', []))
+        self.assertEqual(self.get(f'/api/reports/{rid}/status/').json()['status'], 'succeeded')
+        text = extract_text(self.get(f'/api/reports/{rid}/download/').content)
+        self.assertIn('Reliance Fresh', text)
+        self.assertIn('Implementation roadmap', text)
+        self.assertNotIn('Favorites Comparison Report', text)
+
+    def test_individual_report_needs_exactly_one_place(self):
+        for body in ({'individual': True}, {'ids': [], 'individual': True}, {'ids': [11, 12], 'individual': True}):
+            resp = self.export(body)
+            self.assertEqual((resp.status_code, resp.json()['code']), (400, 'invalid_ids'), body)
+        self.assertEqual(Report.objects.count(), 0)
+
     def test_reportlab_fallback_still_has_full_detail(self):
         with patch('weasyprint.HTML', side_effect=OSError('cannot load library pango')):
             resp = self.export({'ids': [11, 12]})

@@ -146,10 +146,11 @@ def generate_favorites_report(request):
     Queue a full-detail PDF comparing the user's saved favorites.
     Body (optional): {"ids": [favorite ids]} – the places ticked on /favorites/;
     without it the most recent favorites are used (up to MAX_PLACES).
+    {"ids": [one id], "individual": true} queues the full single-location report of that place instead.
     The favorites are read from Supabase with the caller's own token (RLS).
     """
     from favorites import store
-    from .favorites_report import MAX_PLACES
+    from .favorites_report import MAX_PLACES, business_for_category
 
     try:
         data = json.loads(request.body or b'{}')
@@ -158,6 +159,9 @@ def generate_favorites_report(request):
     ids = data.get('ids') if isinstance(data, dict) else None
     if ids is not None and (not isinstance(ids, list) or not all(isinstance(i, int) for i in ids)):
         return _error('ids must be a list of favorite ids', 400, 'invalid_ids')
+    individual = isinstance(data, dict) and data.get('individual') is True
+    if individual and len(ids or []) != 1:
+        return _error('An individual report needs exactly one favorite id.', 400, 'invalid_ids')
 
     token = request.META['HTTP_AUTHORIZATION'][7:].strip()
     try:
@@ -195,8 +199,15 @@ def generate_favorites_report(request):
         'address': '', 'latitude': places[0]['latitude'], 'longitude': places[0]['longitude'],
         'radius_m': 5000, 'business_type': '', 'source': 'dashboard',
     }
+    kind, capture_meta = Report.FAVORITES, {}
+    if individual:
+        place = places[0]
+        request_data.update(name=place['name'], address=place['address'],
+                            business_type=business_for_category(place['category']))
+        kind, places = Report.SINGLE, []
+        capture_meta = {'capture_error': 'reports started from Favorites draw the map on the server'}
     try:
-        report = services.create_report(request.report_owner_id, request_data, None, {}, kind=Report.FAVORITES, places=places,
+        report = services.create_report(request.report_owner_id, request_data, None, capture_meta, kind=kind, places=places,
                                         owner_name=request.report_owner_name)
     except services.ReportLimitError as exc:
         extra = {'report_id': str(exc.existing.id)} if exc.existing is not None else {}
