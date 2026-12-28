@@ -6502,6 +6502,9 @@ body.cinematic-mode .explore-mode-btn {
     width: 100%;
     height: calc(100vh - 56px) !important;
     min-height: calc(100vh - 56px) !important;
+    /* dvh = what is really visible: with 100vh, phone browsers' address bar pushed the map footer off screen */
+    height: calc(100dvh - 56px) !important;
+    min-height: calc(100dvh - 56px) !important;
     margin: 0 !important;
     border: none !important;
     border-radius: 0 !important;
