@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}User Requests | Business Intelligence{% endblock %}
+
+{% block extra_css %}
+<meta name="robots" content="noindex">
+<style>
+    .req-page { max-width: 900px; margin: 0 auto; padding: 40px 16px; position: relative; z-index: 2; }
+    .req-page h1 { font-size: 1.8rem; }
+    .req-page h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+    .req-card { border: 1px solid rgba(128,128,128,.35); border-radius: 12px; padding: 16px; margin-bottom: 12px; overflow-wrap: anywhere; }
+    .req-card.unread { border-left: 4px solid #6366f1; }
+    .req-card h3 { font-size: 1rem; margin: 0 0 4px; }
+    .req-meta { font-size: .85rem; opacity: .75; margin: 0; }
+    .req-text { white-space: pre-wrap; margin: 10px 0 0; }
+    .req-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="req-page" id="user-requests">
+    <h1>User requests</h1>
+    <p id="req-status" role="status">Checking your access…</p>
+    <a id="req-signin" class="btn btn-primary" href="{% url 'login' %}?next={% url 'user_requests' %}" hidden>Sign in as admin</a>
+    <button id="req-retry" type="button" class="btn btn-outline-secondary" hidden>Try again</button>
+    <button id="req-signout" type="button" class="btn btn-outline-secondary" hidden>Sign out</button>
+    <div id="req-content" hidden>
+        <h2>Contact messages</h2>
+        <div id="req-messages"></div>
+        <h2>Startup inquiries</h2>
+        <div id="req-inquiries"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/user-requests.js' %}?v=1.0"></script>
+{% endblock %}

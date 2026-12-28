@@ -121,6 +121,9 @@ SUPABASE_ANON_KEY = os.environ.get('SUPABASE_ANON_KEY', 'sb_publishable_EdW1JxXZ
 # (http://localhost:3000 by default). See MANUAL_STEPS.md.
 SITE_URL = os.environ.get('SITE_URL', '').strip().rstrip('/')
 
+# The one account that may open /user-requests/ (tracker/requests_admin.py). Empty = nobody.
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', '').strip().lower()
+
 WSGI_APPLICATION = 'crowd_heatmap_project.wsgi.application'
 
 

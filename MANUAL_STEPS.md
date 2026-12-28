@@ -118,3 +118,15 @@ Saved locations use the existing `favorite_places` table and its RLS policies
 
 To change the admin password, change `ADMIN_PASSWORD` in Render and redeploy. Changing `ADMIN_EMAIL`
 adds a second admin; delete the old one under **Users**. Never put these values in the repository.
+
+## 10. Admin access from the sign-in page
+
+`/user-requests/` shows contact messages and startup inquiries to one account: the confirmed site
+account whose e-mail equals `ADMIN_EMAIL` (section 9). `ADMIN_PASSWORD` is not used for this page.
+
+1. Set `ADMIN_EMAIL` in Render and redeploy.
+2. Sign-in page → **Admin access** → **Create Account** with that e-mail, then confirm it from the inbox.
+3. Next time: sign-in page → **Admin access** → sign in.
+
+Keep **Confirm email** switched on in Supabase (**Authentication** → **Sign In / Providers** → **Email**).
+Without it, anyone could register the admin's address and get in.

@@ -307,6 +307,7 @@ A typical first session, start to finish:
 | `/auth/callback/` | ✉️ Landing page for Supabase e-mail links | – |
 | `/contact/` | 📨 Contact form | – |
 | `/admin/` | 🛠️ Django admin | Django superuser |
+| `/user-requests/` | 📥 Contact messages and startup inquiries | Site account whose email is `ADMIN_EMAIL` |
 
 ---
 

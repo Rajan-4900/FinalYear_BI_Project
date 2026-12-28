@@ -71,8 +71,10 @@ def login_view(request):
     Renders the Supabase-powered authentication page with Sign In & Sign Up.
     `next` is only honoured for same-site paths (no open redirect).
     """
+    next_url = safe_next_url(request)
     return render(request, 'heatmap_app/login.html', {
-        'next_url': safe_next_url(request),
+        'next_url': next_url,
+        'admin_mode': next_url == reverse('user_requests'),
     })
 
 

@@ -27,8 +27,8 @@
             <div class="auth-brand-logo-container">
                 <span class="auth-brand-mark"><i class="fas fa-map-location-dot"></i></span>
             </div>
-            <h2 class="auth-card-title">Welcome</h2>
-            <p class="auth-card-subtitle">Sign in or create an account to open the live map, analytics and reports.</p>
+            <h2 class="auth-card-title">{% if admin_mode %}Admin access{% else %}Welcome{% endif %}</h2>
+            <p class="auth-card-subtitle">{% if admin_mode %}Sign in with the admin email to see user requests. First time? Create an account with that email and confirm it.{% else %}Sign in or create an account to open the live map, analytics and reports.{% endif %}</p>
         </div>
 
         <!-- Alert messages container -->
@@ -75,7 +75,7 @@
                 </div>
 
                 <button type="submit" id="btn-submit-signin" class="btn-auth-primary">
-                    <i class="fas fa-arrow-right"></i> Sign In to Dashboard
+                    <i class="fas fa-arrow-right"></i> {% if admin_mode %}Sign In as Admin{% else %}Sign In to Dashboard{% endif %}
                 </button>
             </form>
 
@@ -251,6 +251,11 @@
             </div>
 
             <div class="auth-footer-help">
+                {% if admin_mode %}
+                <a href="{% url 'login' %}"><i class="fas fa-user me-1"></i> User sign in</a><br>
+                {% else %}
+                <a href="{% url 'login' %}?next={% url 'user_requests' %}"><i class="fas fa-user-shield me-1"></i> Admin access</a><br>
+                {% endif %}
                 <a href="{% url 'dashboard' %}"><i class="fas fa-arrow-left me-1"></i> Continue as Guest to Dashboard</a>
             </div>
         </div>

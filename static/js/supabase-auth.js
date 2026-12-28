@@ -222,6 +222,14 @@
                 sidebarDropLogout.addEventListener('click', handleSignOut);
             }
 
+            // Only a shortcut, set after /user-requests/ has opened once: the server checks access.
+            let adminLink = '';
+            try {
+                if (localStorage.getItem('bi_admin_user') === user.id) {
+                    adminLink = '<a class="nav-user-item" href="/user-requests/"><i class="fas fa-inbox text-warning" style="font-size: 1rem;"></i><span>User Requests</span></a>';
+                }
+            } catch (_e) { /* storage blocked */ }
+
             if (navAuthContainer) {
                 navAuthContainer.innerHTML = `
                     <div class="dropdown nav-user-dropdown" id="nav-user-dropdown-container">
@@ -250,6 +258,7 @@
                                 <i class="fas fa-heart text-danger" style="font-size: 1rem;"></i>
                                 <span>My Favorites</span>
                             </a>
+                            ${adminLink}
                             <hr class="nav-user-divider">
                             <button class="nav-user-item item-danger" id="nav-supabase-logout" type="button">
                                 <i class="fas fa-sign-out-alt" style="font-size: 1rem;"></i>
